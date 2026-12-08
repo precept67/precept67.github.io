@@ -208,14 +208,21 @@ function pager(p) {
   const next = i < subs.length - 1 ? subs[i + 1] : home;
   const nav = el("nav", "pager");
   nav.setAttribute("aria-label", "이전 · 다음 페이지");
+  const arrow = dir => {
+    const i = el("span", "pager-arrow");
+    i.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dir === "prev" ? '<path d="M19 12H5M11 6l-6 6 6 6"/>' : '<path d="M5 12h14M13 6l6 6-6 6"/>'}</svg>`;
+    return i;
+  };
   const make = (q, cls, label) => {
     const a = el("a", "pager-link " + cls);
     a.href = q.file;
-    a.append(el("span", "pager-label", label), el("span", "pager-name", q.name));
-    if (q.ko) a.lastChild.append(el("span", "menu-ko", q.ko));
+    a.setAttribute("aria-label", label + ": " + q.name);
+    const name = el("span", "pager-name", q.name);
+    if (q.ko) name.append(el("span", "menu-ko", q.ko));
+    if (cls === "prev") a.append(arrow("prev"), name); else a.append(name, arrow("next"));
     return a;
   };
-  nav.append(make(prev, "prev", "← 이전"), make(next, "next", "다음 →"));
+  nav.append(make(prev, "prev", "이전"), make(next, "next", "다음"));
   return nav;
 }
 
