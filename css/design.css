@@ -10,7 +10,8 @@
 }
 .design-b .role-list li::before { display: none; }
 .design-b .role-list li:first-child { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.design-b .intro-text { padding-left: 20px; border-left: 2px solid var(--accent); }
+.design-b .intro-text { padding-left: 0; border-left: 0; }
+.design-b .intro-text p { text-align: justify; text-justify: inter-character; }
 .design-b .intro-text p:first-child { font-size: 1.18rem; font-weight: 600; line-height: 1.75; }
 .design-b .intro-text p { color: color-mix(in srgb, var(--text) 86%, var(--bg)); }
 .design-b .motto {
@@ -40,10 +41,6 @@
 }
 .design-b .menu-card:hover::after { opacity: 1; transform: none; }
 .design-b .menu-count { background: var(--accent); color: var(--bg); }
-
-@media (max-width: 600px) {
-  .design-b .intro-text { padding-left: 14px; }
-}
 
 /* 메뉴 박스 위 가로선 없앰 */
 #menu.section { border-top: 0; padding-top: 0; } /* 좌우명 아래 선과 박스 사이 15px (소개 칸 아래 여백만) */
