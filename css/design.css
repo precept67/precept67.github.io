@@ -44,3 +44,13 @@
 
 /* 메뉴 박스 위 가로선 없앰 */
 #menu.section { border-top: 0; padding-top: 0; } /* 좌우명 아래 선과 박스 사이 15px (소개 칸 아래 여백만) */
+
+/* 메뉴 박스마다 아주 연한 파스텔 색 */
+.design-b .menu-card:nth-child(8n+1) { background: #fdf0ee; } /* 연분홍 */
+.design-b .menu-card:nth-child(8n+2) { background: #fdf4e7; } /* 연살구 */
+.design-b .menu-card:nth-child(8n+3) { background: #fbf8e6; } /* 연노랑 */
+.design-b .menu-card:nth-child(8n+4) { background: #eef7ec; } /* 연연두 */
+.design-b .menu-card:nth-child(8n+5) { background: #eaf6f4; } /* 연민트 */
+.design-b .menu-card:nth-child(8n+6) { background: #ebf3fb; } /* 연하늘 */
+.design-b .menu-card:nth-child(8n+7) { background: #f0eefb; } /* 연보라 */
+.design-b .menu-card:nth-child(8n+8) { background: #f8eef6; } /* 연자주 */
