@@ -130,3 +130,11 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 .usage-fill { display: block; height: 100%; border-radius: 999px; background: var(--tone, var(--accent)); }
 .skill-row .skill-text p { margin: 8px 0 0; }
 @media (max-width: 600px) { .skill-board { grid-template-columns: 1fr; } }
+/* 프로그램 로고: 이름 앞 */
+.skill-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; align-items: center; }
+.skill-logo {
+  width: 48px; height: 48px; border-radius: 12px; overflow: hidden; display: grid; place-items: center;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--tone-line, var(--line));
+}
+.skill-logo img { width: 75%; height: 75%; object-fit: contain; display: block; }
+.skill-logo-mono { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--tone); background: var(--tone-bg); width: 100%; height: 100%; display: grid; place-items: center; }

@@ -384,10 +384,17 @@ function meter(n) {
 
 // 프로그램: 프로그램마다 사용 정도를 막대로
 // 수준 칸: 상·중·하, 1~5 숫자, 또는 0~100% 모두 받음
+const USAGE_WORDS = [
+  { key: "상", pct: 95, label: "능숙하게 다룹니다" },
+  { key: "중상", pct: 80, label: "잘 다룹니다" },
+  { key: "중하", pct: 50, label: "자주 씁니다" },
+  { key: "중", pct: 65, label: "필요한 일은 해냅니다" },
+  { key: "하", pct: 35, label: "기본 기능을 씁니다" }
+];
 function usage(level) {
   const v = String(level || "").trim();
-  const L = LEVELS.find(x => v.startsWith(x.key));
-  if (L) return { pct: [0, 35, 65, 95][L.n], label: L.label };
+  const W = USAGE_WORDS.find(x => v === x.key) || USAGE_WORDS.find(x => v.startsWith(x.key));
+  if (W) return { pct: W.pct, label: W.label };
   const pct = v.match(/^(\d+(?:\.\d+)?)\s*%$/);
   if (pct) return { pct: Math.min(100, +pct[1]), label: v };
   const n = v.match(/^(\d+(?:\.\d+)?)\s*(?:\/\s*5)?$/);
@@ -395,17 +402,65 @@ function usage(level) {
   return { pct: null, label: v };
 }
 
+// 프로그램 로고: 이미지 칸 → 잘 알려진 프로그램 → 링크 주소의 사이트 아이콘 → 첫 글자
+const LOGO_SITES = [
+  [/로고스|logos/i, "logos.com"],
+  [/옵시디언|obsidian/i, "obsidian.md"],
+  [/구글\s*시트|google\s*sheets?/i, "https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png"],
+  [/구글\s*문서|google\s*docs?/i, "https://www.gstatic.com/images/branding/product/1x/docs_2020q4_48dp.png"],
+  [/구글\s*드라이브|google\s*drive/i, "https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"],
+  [/깃허브|github/i, "github.com"],
+  [/인디자인|indesign/i, "adobe.com"],
+  [/포토샵|photoshop/i, "adobe.com"],
+  [/일러스트레이터|illustrator/i, "adobe.com"],
+  [/아크로뱃|acrobat/i, "adobe.com"],
+  [/노션|notion/i, "notion.so"],
+  [/엑셀|excel/i, "microsoft.com"],
+  [/워드|word/i, "microsoft.com"],
+  [/파워포인트|powerpoint/i, "microsoft.com"],
+  [/한글|hwp|한컴/i, "hancom.com"],
+  [/키노트|keynote/i, "apple.com"],
+  [/캔바|canva/i, "canva.com"],
+  [/피그마|figma/i, "figma.com"],
+  [/챗\s*gpt|chatgpt/i, "chatgpt.com"],
+  [/클로드|claude/i, "claude.ai"],
+  [/어코던스|accordance/i, "accordancebible.com"],
+  [/바이블\s*웍스|bibleworks/i, "bibleworks.com"],
+  [/구글\s*어스|google\s*earth/i, "https://www.gstatic.com/images/branding/product/1x/earth_48dp.png"]
+];
+function logoSrc(x) {
+  const own = imageUrl(x.image);
+  if (own) return own;
+  const hit = LOGO_SITES.find(([re]) => re.test(x.title));
+  let host = hit ? hit[1] : "";
+  if (!host && /^https?:\/\//.test(x.link || "")) { try { host = new URL(x.link).hostname; } catch (e) {} }
+  if (/^https:/.test(host)) return host;
+  return host ? "https://www.google.com/s2/favicons?domain=" + host + "&sz=128" : "";
+}
+function programLogo(x) {
+  const box = el("div", "skill-logo");
+  const mono = el("span", "skill-logo-mono", (x.title.trim()[0] || "?").toUpperCase());
+  const src = logoSrc(x);
+  if (src) {
+    const img = el("img");
+    img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+    img.onerror = () => { img.remove(); box.append(mono); };
+    box.append(img);
+  } else box.append(mono);
+  return box;
+}
+
 function skills(items) {
   if (!items.length) return emptyNote();
-  const list = items.map(x => ({ x, u: usage(x.level) }))
+  const list = items.filter(x => x.title.trim()).map(x => ({ x, u: usage(x.level) }))
     .sort((a, b) => (b.u.pct ?? -1) - (a.u.pct ?? -1));
   const ul = el("ul", "skill-board");
   for (const { x, u } of list) {
     const li = el("li", "skill-row reveal");
+    li.append(programLogo(x));
+    const main = el("div", "skill-main");
     const top = el("div", "skill-top");
     const name = el("h3", "skill-name");
-    const src = imageUrl(x.image);
-    if (src) name.append(picture(src, "", "skill-icon"));
     if (x.link) {
       const a = el("a", "", x.title);
       a.href = x.link; a.target = "_blank"; a.rel = "noopener";
@@ -413,7 +468,7 @@ function skills(items) {
     } else name.append(document.createTextNode(x.title));
     top.append(name);
     if (u.label) top.append(el("span", "skill-level", u.label));
-    li.append(top);
+    main.append(top);
     if (u.pct !== null) {
       const bar = el("div", "usage-bar");
       bar.setAttribute("role", "meter");
@@ -424,9 +479,10 @@ function skills(items) {
       const fill = el("span", "usage-fill");
       fill.style.width = u.pct + "%";
       bar.append(fill);
-      li.append(bar);
+      main.append(bar);
     }
-    if (x.body) li.append(paragraphs(x.body, "skill-text"));
+    if (x.body) main.append(paragraphs(x.body, "skill-text"));
+    li.append(main);
     ul.append(li);
   }
   return ul;
