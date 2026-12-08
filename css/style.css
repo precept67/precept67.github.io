@@ -103,13 +103,13 @@ a { color: var(--accent); text-decoration: none; }
 .hero-left { grid-column: 1; grid-row: 1 / 3; justify-self: end; width: fit-content; display: grid; grid-template-rows: subgrid; justify-items: center; }
 .hero-name { grid-row: 1; align-self: end; display: flex; flex-direction: column; align-items: center; }
 .hero-name h1 { text-align: right; }
-.hero-name .name-part { display: inline-block; } /* 'SANGHYUN'이 넘칠 때만 SANG / HYUN으로 나뉨 */
 .hero .eyebrow { margin: 0 0 10px; font-family: var(--serif); font-size: 1.15rem; letter-spacing: .45em; }
-.hero h1 { font-size: clamp(2.42rem, 4.84vw, 3.85rem); letter-spacing: .06em; margin-right: -.06em; line-height: 1.12; }
-.hero .rule { width: 96px; margin: 22px auto 18px; }
-.hero-photo { grid-column: 2; grid-row: 1; display: block; width: auto; height: 400px; }
+/* 화면이 좁아지면 이름·선·문구·그림이 같은 비율로 작아져 KIM / SANGHYUN 두 줄 모양을 유지 */
+.hero h1 { font-size: min(3.85rem, 5.5vw); letter-spacing: .06em; margin-right: -.06em; line-height: 1.12; white-space: nowrap; }
+.hero .rule { width: min(96px, 8.57vw); margin: min(22px, 1.96vw) auto min(18px, 1.6vw); }
+.hero-photo { grid-column: 2; grid-row: 1; display: block; width: auto; height: min(400px, 35.7vw); }
 .hero-sub { grid-row: 2; width: 0; min-width: 100%; padding-top: 26px; }
-.hero .lead { margin: 0; width: 0; min-width: 100%; text-align: center; line-height: 1.5; }
+.hero .lead { margin: 0; width: 0; min-width: 100%; text-align: center; line-height: 1.5; font-size: clamp(12px, 1.6vw, 1.12rem); }
 .hero .hero-actions { justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 0; }
 /* 버튼은 20% 작게, 글씨 크기는 그대로 */
 .hero .btn { display: inline-flex; align-items: center; justify-content: center; height: 42.8px; padding: 0 15px; white-space: nowrap; }
@@ -317,12 +317,7 @@ a.card-inner:hover { color: var(--text); }
   .logo-mark { display: none; }
   .site-header nav a { padding: 6px 9px; }
   .hero { padding: 36px 0 15px; }
-  .hero-grid { grid-template-columns: 1fr 44%; column-gap: 10px; }
-  .hero-photo { width: 100%; height: auto; }
   .hero .eyebrow { font-size: .9rem; letter-spacing: .35em; margin-bottom: 6px; }
-  .hero h1 { font-size: 1.76rem; letter-spacing: .04em; margin-right: -.04em; }
-  .hero .rule { width: 72px; margin: 12px auto 10px; }
-  .hero .lead { font-size: .95rem; }
   .section { padding: 64px 0; }
   .post-inner { flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px 20px; }
   .post-arrow { display: none; }
