@@ -156,6 +156,39 @@ function emptyNote(msg) {
   return el("p", "empty reveal", msg || "아직 적은 내용이 없습니다.");
 }
 
+// 하위 페이지 제목: 번호 · 영어 이름 · 한글 이름 · 설명
+function pageTitle(p) {
+  const subs = PAGES.filter(x => x.key !== "home");
+  const no = String(subs.indexOf(p) + 1).padStart(2, "0");
+  const head = el("header", "page-title reveal");
+  const left = el("div", "page-title-main");
+  const h1 = el("h1", null, p.name);
+  h1.append(el("span", "page-ko", p.ko));
+  left.append(el("span", "page-no", no), h1);
+  head.append(left, el("p", "page-desc", p.desc));
+  return head;
+}
+
+// 아래쪽 이전 · 다음 페이지
+function pager(p) {
+  const subs = PAGES.filter(x => x.key !== "home");
+  const i = subs.indexOf(p);
+  const home = PAGES[0];
+  const prev = i > 0 ? subs[i - 1] : home;
+  const next = i < subs.length - 1 ? subs[i + 1] : home;
+  const nav = el("nav", "pager");
+  nav.setAttribute("aria-label", "이전 · 다음 페이지");
+  const make = (q, cls, label) => {
+    const a = el("a", "pager-link " + cls);
+    a.href = q.file;
+    a.append(el("span", "pager-label", label), el("span", "pager-name", q.name));
+    if (q.ko) a.lastChild.append(el("span", "menu-ko", q.ko));
+    return a;
+  };
+  nav.append(make(prev, "prev", "← 이전"), make(next, "next", "다음 →"));
+  return nav;
+}
+
 function pageHead(p) {
   const head = el("section", "page-head");
   const wrap = el("div", "wrap");
@@ -172,7 +205,7 @@ function sampleBanner() {
 // 기간이 있는 줄 목록 (경험 · 배움)
 function timeline(items) {
   if (!items.length) return emptyNote();
-  const ol = el("ol", "timeline");
+  const ol = el("ol", "timeline panel");
   for (const x of items) {
     const li = el("li", "tl-item reveal");
     li.append(el("span", "tl-period", x.period || ""));
@@ -195,7 +228,7 @@ function timeline(items) {
 // 카드 목록 (한 일 · 저서 · 취미)
 function cards(items, cols) {
   if (!items.length) return emptyNote();
-  const ul = el("ul", "card-grid" + (cols === 2 ? " two" : ""));
+  const ul = el("ul", "card-grid" + (cols === 2 ? " two" : cols === 3 ? " three" : ""));
   for (const x of items) {
     const link = safeLink(x.link);
     const li = el("li", "card reveal" + (link ? " has-link" : ""));
@@ -204,7 +237,31 @@ function cards(items, cols) {
     if (x.period) inner.append(el("span", "card-meta", x.period));
     inner.append(el("h3", "card-title", x.title));
     if (x.body) inner.append(paragraphs(x.body, "card-text"));
-    if (link) inner.append(el("span", "card-more", "자세히 보기 →"));
+    if (link) inner.append(el("span", "card-more", "열어 보기 ↗"));
+    li.append(inner);
+    ul.append(li);
+  }
+  return ul;
+}
+
+// 저서: 책 표지 + 설명
+function books(items) {
+  if (!items.length) return emptyNote();
+  const ul = el("ul", "book-list");
+  for (const x of items) {
+    const link = safeLink(x.link);
+    const li = el("li", "book reveal" + (link ? " has-link" : ""));
+    const inner = el(link ? "a" : "div", "book-inner");
+    if (link) { inner.href = link; inner.target = "_blank"; inner.rel = "noopener"; }
+    const cover = el("div", "book-cover");
+    cover.setAttribute("aria-hidden", "true");
+    cover.append(el("span", "book-cover-title", x.title), el("span", "book-cover-author", "김상현"));
+    const info = el("div", "book-info");
+    if (x.period) info.append(el("span", "book-status", x.period));
+    info.append(el("h3", "card-title", x.title));
+    if (x.body) info.append(paragraphs(x.body, "card-text"));
+    if (link) info.append(el("span", "card-more", "열어 보기 ↗"));
+    inner.append(cover, info);
     li.append(inner);
     ul.append(li);
   }
@@ -218,60 +275,76 @@ function meter(n) {
   return m;
 }
 
-// 프로그램: 상 · 중 · 하로 나누기
+// 프로그램: 상 · 중 · 하 세 칸
 function skills(items) {
   if (!items.length) return emptyNote();
-  const box = el("div", "skill-groups");
-  const legend = el("ul", "legend reveal");
-  for (const L of LEVELS) {
-    const li = el("li");
-    li.append(meter(L.n), el("b", null, L.key), el("span", null, L.label));
-    legend.append(li);
-  }
-  box.append(legend);
+  const box = el("div", "skill-columns");
   for (const L of LEVELS) {
     const list = items.filter(x => x.level.startsWith(L.key));
-    if (!list.length) continue;
-    const g = el("section", "skill-group");
-    const h = el("h2", "skill-head reveal");
-    h.append(el("span", "level-badge lv" + L.n, L.key), el("span", null, L.label));
-    g.append(h);
+    const col = el("section", "skill-col reveal lv" + L.n);
+    const h = el("h2", "skill-head");
+    h.append(el("span", "level-badge lv" + L.n, L.key), el("span", "skill-head-label", L.label));
+    col.append(h);
     const ul = el("ul", "skill-list");
+    if (!list.length) ul.append(el("li", "skill skill-none", "—"));
     for (const x of list) {
-      const li = el("li", "skill reveal");
-      const top = el("div", "skill-top");
-      top.append(el("h3", "skill-name", x.title), meter(L.n));
-      li.append(top);
-      if (x.period) li.append(el("span", "card-meta", x.period));
+      const li = el("li", "skill");
+      li.append(el("h3", "skill-name", x.title));
       if (x.body) li.append(paragraphs(x.body, "skill-text"));
       ul.append(li);
     }
-    g.append(ul);
-    box.append(g);
+    col.append(ul);
+    box.append(col);
   }
+  const wrap = el("div");
+  wrap.append(box);
   const rest = items.filter(x => !LEVELS.some(L => x.level.startsWith(L.key)));
   if (rest.length) {
-    const g = el("section", "skill-group");
+    const g = el("section", "skill-rest");
     g.append(el("h2", "skill-head reveal", "그 밖에"));
     g.append(cards(rest, 2));
-    box.append(g);
+    wrap.append(g);
   }
-  return box;
+  return wrap;
+}
+
+// 연락처 아이콘
+const ICONS = {
+  mail: '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
+  web: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/>',
+  phone: '<path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/>',
+  people: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.5 14.4c2.6-.3 4.5 1.3 5 4.1"/>',
+  play: '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+};
+function contactIcon(kind, link) {
+  const k = (kind + " " + link).toLowerCase();
+  const name = /메일|mail/.test(k) ? "mail" : /전화|휴대|phone|tel:/.test(k) ? "phone"
+    : /유튜브|youtube/.test(k) ? "play" : /페이스북|facebook|카카오|kakao|그룹|모임/.test(k) ? "people"
+    : /홈페이지|블로그|웹|http/.test(k) ? "web" : "link";
+  const span = el("span", "contact-icon");
+  span.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+  return span;
 }
 
 function contactList(items) {
   if (!items.length) return emptyNote("연락처는 곧 추가됩니다.");
-  const ul = el("ul", "contact-list");
+  const ul = el("ul", "contact-grid");
   for (const x of items) {
-    const li = el("li", "contact-row reveal");
-    li.append(el("span", "contact-kind", x.title));
-    const link = safeLink(x.link);
-    const val = el(link ? "a" : "span", "contact-value", x.body || x.link);
+    let link = safeLink(x.link);
+    const value = x.body || x.link;
+    if (!link && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) link = "mailto:" + value;
+    const li = el("li", "contact-card reveal" + (link ? " has-link" : ""));
+    const inner = el(link ? "a" : "div", "contact-inner");
     if (link) {
-      val.href = link;
-      if (/^https?:/i.test(link)) { val.target = "_blank"; val.rel = "noopener"; }
+      inner.href = link;
+      if (/^https?:/i.test(link)) { inner.target = "_blank"; inner.rel = "noopener"; }
     }
-    li.append(val);
+    const text = el("span", "contact-text");
+    text.append(el("span", "contact-kind", x.title), el("span", "contact-value", value));
+    inner.append(contactIcon(x.title, link), text);
+    if (link) inner.append(el("span", "contact-arrow", "→"));
+    li.append(inner);
     ul.append(li);
   }
   return ul;
@@ -403,8 +476,7 @@ async function render() {
   const wrap = el("div", "wrap");
   sec.append(wrap);
   main.append(sec);
-  // 화면 읽기용 페이지 제목(눈에는 안 보임)
-  wrap.append(el("h1", "visually-hidden", p.name));
+  wrap.append(pageTitle(p));
 
   const profile = loadProfile();
   profile.then(r => setLead(r.items));
@@ -412,6 +484,7 @@ async function render() {
   if (page === "posts") {
     try { wrap.append(postList(await loadPosts())); }
     catch (e) { wrap.append(emptyNote("글을 불러오지 못했습니다.")); }
+    wrap.append(pager(p));
     return observeReveal();
   }
 
@@ -421,8 +494,10 @@ async function render() {
   if (page === "experience" || page === "education") wrap.append(timeline(mine));
   else if (page === "skills") wrap.append(skills(mine));
   else if (page === "contact") wrap.append(contactList(mine));
-  else if (page === "hobbies") wrap.append(cards(mine, 2));
-  else wrap.append(cards(mine));
+  else if (page === "books") wrap.append(books(mine));
+  else if (page === "hobbies") wrap.append(cards(mine, 3));
+  else wrap.append(cards(mine, 2));
+  wrap.append(pager(p));
   observeReveal();
 }
 
