@@ -404,6 +404,15 @@ function usage(level) {
 
 // 프로그램 로고: 이미지 칸 → 잘 알려진 프로그램 → 링크 주소의 사이트 아이콘 → 첫 글자
 const LOGO_SITES = [
+  [/마진\s*노트|marginnote/i, "marginnote.com"],
+  [/마인드\s*노드|mindnode/i, "mindnode.com"],
+  [/pdf\s*expert/i, "pdfexpert.com"],
+  [/프레지|prezi/i, "prezi.com"],
+  [/어피니티|affinity/i, "affinity.serif.com"],
+  [/파이널\s*컷|final\s*cut/i, "apple.com"],
+  [/엑스코드|xcode/i, "developer.apple.com"],
+  [/visual\s*studio\s*code|vs\s*code/i, "code.visualstudio.com"],
+  [/데본씽크|devonthink/i, "devontechnologies.com"],
   [/로고스|logos/i, "logos.com"],
   [/옵시디언|obsidian/i, "obsidian.md"],
   [/구글\s*시트|google\s*sheets?/i, "https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png"],
