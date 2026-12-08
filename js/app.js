@@ -286,9 +286,6 @@ function renderHome(items, sample) {
   const wrap = document.querySelector("#intro .wrap");
   wrap.innerHTML = "";
   if (sample) wrap.append(sampleBanner());
-  const head = el("div", "section-head reveal");
-  head.append(el("span", "section-no", "01"), el("h2", null, "소개"));
-  wrap.append(head);
 
   // 직함 목록
   const roles = items.filter(x => x.kind === "role");
