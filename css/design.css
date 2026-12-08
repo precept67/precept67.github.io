@@ -1,7 +1,7 @@
 /* 첫 화면 소개 영역 디자인 (시안 B: 모던 — 여백 · 큰 글자 · 남색 포인트) */
 
 .design-b .role-list {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
   padding: 0; background: none; border: 0; box-shadow: none;
 }
 .design-b .role-list li {

@@ -103,12 +103,12 @@ body[data-page="contact"]    { --tone: #b06c9f; }
   .post-image { width: 100%; height: auto; aspect-ratio: 16 / 9; flex-basis: auto; }
 }
 
-/* ===== 선과 박스 사이, 박스와 박스 사이: 모두 5px ===== */
-.look-b .page-title { margin: 0 0 5px; }
-.look-b .pager { margin-top: 5px; }
+/* ===== 선과 박스 사이, 박스와 박스 사이: 모두 8px ===== */
+.look-b .page-title { margin: 0 0 8px; }
+.look-b .pager { margin-top: 8px; }
 .look-b .card-grid, .look-b .book-list, .look-b .contact-grid, .look-b .skill-columns,
-.look-b .post-list, .look-b .pager, .look-b .skill-col .skill-list { gap: 5px; }
-.look-b .skill-rest { margin-top: 5px; }
+.look-b .post-list, .look-b .pager, .look-b .skill-col .skill-list { gap: 8px; }
+.look-b .skill-rest { margin-top: 8px; }
 
 /* ===== 박스 안쪽 글자 여백: 모두 5px ===== */
 .look-b .page-title, .look-b .card-inner, .look-b .pager-link { padding: 5px; }
