@@ -1,10 +1,63 @@
-// 시트 열 순서: 날짜, 제목, 링크
-const SAMPLE_POSTS = [
-  { date: "2026-12-08", title: "홈페이지를 시작합니다", link: "" }
+// 김상현 홈피 — 모든 페이지가 함께 쓰는 스크립트
+// 각 페이지의 <body data-page="..."> 값을 보고 알맞은 내용을 그립니다.
+
+const PAGES = [
+  { file: "./",              key: "home",       name: "홈" },
+  { file: "experience.html", key: "experience", name: "경험",     en: "EXPERIENCE", desc: "걸어온 길" },
+  { file: "works.html",      key: "works",      name: "한 일",    en: "WORKS",      desc: "해 온 일과 만든 것" },
+  { file: "books.html",      key: "books",      name: "저서",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
+  { file: "education.html",  key: "education",  name: "배움",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
+  { file: "skills.html",     key: "skills",     name: "프로그램", en: "SKILLS",     desc: "다룰 수 있는 프로그램과 수준" },
+  { file: "hobbies.html",    key: "hobbies",    name: "취미",     en: "HOBBIES",    desc: "좋아하는 것들" },
+  { file: "posts.html",      key: "posts",      name: "글",       en: "WRITING",    desc: "새 글과 소식" },
+  { file: "contact.html",    key: "contact",    name: "연락",     en: "CONTACT",    desc: "연락하는 방법" }
 ];
 
-document.documentElement.classList.add("js");
+// 시트 '프로필' 탭의 '구분' 값 → 페이지
+const KIND = {
+  소개: "intro", 좌우명: "motto", 경험: "experience", 한일: "works", "한 일": "works",
+  저서: "books", 배움: "education", 학력: "education", 자격: "education",
+  프로그램: "skills", 취미: "hobbies", 연락처: "contact", 연락: "contact"
+};
 
+const LEVELS = [
+  { key: "상", label: "능숙하게 다룹니다", n: 3 },
+  { key: "중", label: "필요한 일은 해냅니다", n: 2 },
+  { key: "하", label: "기본 기능을 씁니다", n: 1 }
+];
+
+const page = document.body.dataset.page || "home";
+const main = document.getElementById("content");
+
+/* ---------- 공통: 머리말 · 꼬리말 ---------- */
+function buildChrome() {
+  const header = document.createElement("header");
+  header.className = "site-header";
+  header.innerHTML = `
+    <div class="wrap">
+      <a class="logo" href="./"><span class="logo-mark">김</span>김상현</a>
+      <nav aria-label="페이지">
+        ${PAGES.filter(p => p.key !== "home").map(p =>
+          `<a href="${p.file}"${p.key === page ? ' aria-current="page"' : ""}>${p.name}</a>`).join("")}
+      </nav>
+    </div>`;
+  document.body.prepend(header);
+
+  const footer = document.createElement("footer");
+  footer.className = "site-footer";
+  footer.innerHTML = `
+    <div class="wrap">
+      <span>© ${new Date().getFullYear()} 김상현</span>
+      <a href="#top">맨 위로 ↑</a>
+    </div>`;
+  document.body.append(footer);
+
+  const nav = header.querySelector("nav");
+  const cur = header.querySelector('[aria-current="page"]');
+  if (cur) nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.clientWidth / 2;
+}
+
+/* ---------- 데이터 ---------- */
 function parseCsv(text) {
   const rows = [];
   let row = [], cell = "", q = false;
@@ -23,81 +76,288 @@ function parseCsv(text) {
   return rows;
 }
 
-async function loadPosts() {
-  const url = window.SITE_CONFIG && window.SITE_CONFIG.postsCsvUrl;
-  if (!url) return SAMPLE_POSTS;
+async function fetchCsv(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(res.status);
-  const rows = parseCsv(await res.text()).slice(1); // 첫 줄은 머리글
+  const text = await res.text();
+  if (/^\s*</.test(text)) throw new Error("not csv"); // 게시되지 않은 탭이면 HTML이 옴
+  return parseCsv(text).slice(1); // 첫 줄은 머리글
+}
+
+// 프로필 탭 열 순서: 구분, 제목, 기간, 내용, 수준, 링크
+async function loadProfile() {
+  const url = window.SITE_CONFIG && window.SITE_CONFIG.profileCsvUrl;
+  if (!url) return { items: window.SAMPLE_PROFILE, sample: true };
+  try {
+    const rows = await fetchCsv(url);
+    const items = rows
+      .map(r => ({
+        kind: KIND[(r[0] || "").trim()] || "",
+        title: (r[1] || "").trim(),
+        period: (r[2] || "").trim(),
+        body: (r[3] || "").trim(),
+        level: (r[4] || "").trim(),
+        link: (r[5] || "").trim()
+      }))
+      .filter(x => x.kind && (x.title || x.body));
+    return { items, sample: false };
+  } catch (e) {
+    return { items: window.SAMPLE_PROFILE, sample: true };
+  }
+}
+
+// 글 탭 열 순서: 날짜, 제목, 링크
+async function loadPosts() {
+  const url = window.SITE_CONFIG && window.SITE_CONFIG.postsCsvUrl;
+  if (!url) return [];
+  const rows = await fetchCsv(url);
   return rows
     .filter(r => r[1] && r[1].trim())
     .map(r => ({ date: (r[0] || "").trim(), title: r[1].trim(), link: (r[2] || "").trim() }))
-    .sort((a, b) => b.date.localeCompare(a.date)); // 최근 글이 위로
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-// 2026-12-08 → 2026. 12. 08
+/* ---------- 그리기 도구 ---------- */
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function safeLink(s) {
+  return /^(https?:\/\/|mailto:|tel:)/i.test(s) ? s : "";
+}
+function paragraphs(text, cls) {
+  const box = el("div", cls);
+  text.split(/\n+/).filter(Boolean).forEach(t => box.append(el("p", null, t)));
+  return box;
+}
 function formatDate(s) {
   const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   return m ? `${m[1]}. ${m[2].padStart(2, "0")}. ${m[3].padStart(2, "0")}` : s;
 }
+function emptyNote(msg) {
+  return el("p", "empty reveal", msg || "아직 적은 내용이 없습니다.");
+}
 
-function renderPosts(posts) {
-  const ul = document.getElementById("post-list");
-  ul.innerHTML = "";
-  if (!posts.length) {
-    ul.innerHTML = '<li class="post-card post-empty">아직 글이 없습니다.</li>';
-    return;
+function pageHead(p) {
+  const head = el("section", "page-head");
+  const wrap = el("div", "wrap");
+  wrap.append(el("p", "eyebrow reveal", p.en), el("h1", "reveal", p.name), el("div", "rule reveal"), el("p", "lead reveal", p.desc));
+  head.append(wrap);
+  return head;
+}
+
+function sampleBanner() {
+  return el("p", "sample-note reveal",
+    "지금 보이는 내용은 예시입니다. 구글 시트 '홈피 데이터'의 '프로필' 탭을 고치면 이곳이 바뀝니다.");
+}
+
+// 기간이 있는 줄 목록 (경험 · 배움)
+function timeline(items) {
+  if (!items.length) return emptyNote();
+  const ol = el("ol", "timeline");
+  for (const x of items) {
+    const li = el("li", "tl-item reveal");
+    li.append(el("span", "tl-period", x.period || ""));
+    const box = el("div", "tl-body");
+    const link = safeLink(x.link);
+    const h = el("h3", "tl-title");
+    if (link) {
+      const a = el("a", null, x.title);
+      a.href = link; a.target = "_blank"; a.rel = "noopener";
+      h.append(a);
+    } else h.textContent = x.title;
+    box.append(h);
+    if (x.body) box.append(paragraphs(x.body, "tl-text"));
+    li.append(box);
+    ol.append(li);
   }
-  for (const p of posts) {
-    const li = document.createElement("li");
-    const safeLink = /^https?:\/\//i.test(p.link) ? p.link : "";
-    li.className = "post-card reveal" + (safeLink ? " has-link" : "");
+  return ol;
+}
 
-    const inner = document.createElement(safeLink ? "a" : "div");
-    inner.className = "post-inner";
-    if (safeLink) { inner.href = safeLink; inner.target = "_blank"; inner.rel = "noopener"; }
+// 카드 목록 (한 일 · 저서 · 취미)
+function cards(items, cols) {
+  if (!items.length) return emptyNote();
+  const ul = el("ul", "card-grid" + (cols === 2 ? " two" : ""));
+  for (const x of items) {
+    const link = safeLink(x.link);
+    const li = el("li", "card reveal" + (link ? " has-link" : ""));
+    const inner = el(link ? "a" : "div", "card-inner");
+    if (link) { inner.href = link; inner.target = "_blank"; inner.rel = "noopener"; }
+    if (x.period) inner.append(el("span", "card-meta", x.period));
+    inner.append(el("h3", "card-title", x.title));
+    if (x.body) inner.append(paragraphs(x.body, "card-text"));
+    if (link) inner.append(el("span", "card-more", "자세히 보기 →"));
+    li.append(inner);
+    ul.append(li);
+  }
+  return ul;
+}
 
-    const date = document.createElement("span");
-    date.className = "post-date";
-    date.textContent = formatDate(p.date);
-    const title = document.createElement("span");
-    title.className = "post-title";
-    title.textContent = p.title;
-    inner.append(date, title);
+function meter(n) {
+  const m = el("span", "meter");
+  m.setAttribute("aria-hidden", "true");
+  for (let i = 1; i <= 3; i++) m.append(el("i", i <= n ? "on" : ""));
+  return m;
+}
 
-    if (safeLink) {
-      const arrow = document.createElement("span");
-      arrow.className = "post-arrow";
-      arrow.textContent = "→";
-      inner.appendChild(arrow);
+// 프로그램: 상 · 중 · 하로 나누기
+function skills(items) {
+  if (!items.length) return emptyNote();
+  const box = el("div", "skill-groups");
+  const legend = el("ul", "legend reveal");
+  for (const L of LEVELS) {
+    const li = el("li");
+    li.append(meter(L.n), el("b", null, L.key), el("span", null, L.label));
+    legend.append(li);
+  }
+  box.append(legend);
+  for (const L of LEVELS) {
+    const list = items.filter(x => x.level.startsWith(L.key));
+    if (!list.length) continue;
+    const g = el("section", "skill-group");
+    const h = el("h2", "skill-head reveal");
+    h.append(el("span", "level-badge lv" + L.n, L.key), el("span", null, L.label));
+    g.append(h);
+    const ul = el("ul", "skill-list");
+    for (const x of list) {
+      const li = el("li", "skill reveal");
+      const top = el("div", "skill-top");
+      top.append(el("h3", "skill-name", x.title), meter(L.n));
+      li.append(top);
+      if (x.period) li.append(el("span", "card-meta", x.period));
+      if (x.body) li.append(paragraphs(x.body, "skill-text"));
+      ul.append(li);
     }
-    li.appendChild(inner);
-    ul.appendChild(li);
+    g.append(ul);
+    box.append(g);
   }
+  const rest = items.filter(x => !LEVELS.some(L => x.level.startsWith(L.key)));
+  if (rest.length) {
+    const g = el("section", "skill-group");
+    g.append(el("h2", "skill-head reveal", "그 밖에"));
+    g.append(cards(rest, 2));
+    box.append(g);
+  }
+  return box;
+}
+
+function contactList(items) {
+  if (!items.length) return emptyNote("연락처는 곧 추가됩니다.");
+  const ul = el("ul", "contact-list");
+  for (const x of items) {
+    const li = el("li", "contact-row reveal");
+    li.append(el("span", "contact-kind", x.title));
+    const link = safeLink(x.link);
+    const val = el(link ? "a" : "span", "contact-value", x.body || x.link);
+    if (link) {
+      val.href = link;
+      if (/^https?:/i.test(link)) { val.target = "_blank"; val.rel = "noopener"; }
+    }
+    li.append(val);
+    ul.append(li);
+  }
+  return ul;
+}
+
+function postList(posts) {
+  const ul = el("ul", "post-list");
+  if (!posts.length) { ul.append(el("li", "post-card post-empty", "아직 글이 없습니다.")); return ul; }
+  for (const p of posts) {
+    const link = safeLink(p.link);
+    const li = el("li", "post-card reveal" + (link ? " has-link" : ""));
+    const inner = el(link ? "a" : "div", "post-inner");
+    if (link) { inner.href = link; inner.target = "_blank"; inner.rel = "noopener"; }
+    inner.append(el("span", "post-date", formatDate(p.date)), el("span", "post-title", p.title));
+    if (link) inner.append(el("span", "post-arrow", "→"));
+    li.append(inner);
+    ul.append(li);
+  }
+  return ul;
+}
+
+/* ---------- 페이지 ---------- */
+function renderHome(items, sample) {
+  const intro = items.filter(x => x.kind === "intro");
+  const motto = items.find(x => x.kind === "motto");
+  if (intro[0] && intro[0].title) document.querySelector(".hero .lead").textContent = intro[0].title;
+
+  const wrap = document.querySelector("#intro .wrap");
+  wrap.innerHTML = "";
+  if (sample) wrap.append(sampleBanner());
+  const head = el("div", "section-head reveal");
+  head.append(el("span", "section-no", "01"), el("h2", null, "소개"));
+  wrap.append(head);
+  const bodyText = intro.map(x => x.body).filter(Boolean).join("\n");
+  wrap.append(bodyText ? paragraphs(bodyText, "intro-text reveal") : emptyNote());
+  if (motto) {
+    const q = el("blockquote", "motto reveal");
+    q.append(el("p", null, motto.title));
+    if (motto.body) q.append(el("cite", null, motto.body));
+    wrap.append(q);
+  }
+
+  const menu = document.getElementById("menu-grid");
+  const counts = {};
+  items.forEach(x => { counts[x.kind] = (counts[x.kind] || 0) + 1; });
+  PAGES.filter(p => p.key !== "home").forEach((p, i) => {
+    const a = el("a", "menu-card reveal");
+    a.href = p.file;
+    a.append(el("span", "menu-no", String(i + 1).padStart(2, "0")), el("span", "menu-name", p.name), el("span", "menu-desc", p.desc));
+    if (counts[p.key]) a.append(el("span", "menu-count", counts[p.key] + "개"));
+    menu.append(a);
+  });
+}
+
+async function render() {
+  buildChrome();
+  const p = PAGES.find(x => x.key === page);
+
+  if (page === "home") {
+    const { items, sample } = await loadProfile();
+    renderHome(items, sample);
+    return observeReveal();
+  }
+
+  document.title = p.name + " · 김상현";
+  main.append(pageHead(p));
+  const sec = el("section", "section");
+  const wrap = el("div", "wrap");
+  sec.append(wrap);
+  main.append(sec);
+
+  if (page === "posts") {
+    try { wrap.append(postList(await loadPosts())); }
+    catch (e) { wrap.append(emptyNote("글을 불러오지 못했습니다.")); }
+    return observeReveal();
+  }
+
+  const { items, sample } = await loadProfile();
+  if (sample) wrap.append(sampleBanner());
+  const mine = items.filter(x => x.kind === page);
+  if (page === "experience" || page === "education") wrap.append(timeline(mine));
+  else if (page === "skills") wrap.append(skills(mine));
+  else if (page === "contact") wrap.append(contactList(mine));
+  else if (page === "hobbies") wrap.append(cards(mine, 2));
+  else wrap.append(cards(mine));
   observeReveal();
 }
 
-// 화면에 들어올 때 부드럽게 나타나기
+/* ---------- 나타나는 효과 ---------- */
 const io = "IntersectionObserver" in window
   ? new IntersectionObserver(entries => {
       for (const e of entries) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       }
-    }, { threshold: 0.1 })
+    }, { threshold: 0.08 })
   : null;
 
 function observeReveal() {
-  document.querySelectorAll(".reveal:not(.in)").forEach((el, i) => {
-    el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
-    if (io) io.observe(el); else el.classList.add("in");
+  document.querySelectorAll(".reveal:not(.in)").forEach((e, i) => {
+    e.style.transitionDelay = Math.min(i, 6) * 60 + "ms";
+    if (io) io.observe(e); else e.classList.add("in");
   });
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
-observeReveal();
-loadPosts()
-  .then(renderPosts)
-  .catch(() => {
-    document.getElementById("post-list").innerHTML =
-      '<li class="post-card post-empty">글을 불러오지 못했습니다.</li>';
-  });
+render();
