@@ -109,7 +109,7 @@ a { color: var(--accent); text-decoration: none; }
 .lead { margin: 0 auto; max-width: 30em; color: var(--muted); font-size: 1.12rem; }
 .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
 /* 첫 화면: 이름 왼쪽 · 그림 오른쪽, 그림 아래끝 = 이름 밑줄 */
-.hero { padding: 64px 0 15px; text-align: left; }
+.hero { padding: 38px 0 15px; text-align: left; } /* 머리 위 공간: 64px에서 40% 줄임 */
 /* 첫 화면 아래 선: 위(버튼)·아래(소개 제목)와 15px */
 .hero + .section { padding-top: 15px; padding-bottom: 15px; }
 .intro-text p:last-child { margin-bottom: 0; }
@@ -341,7 +341,7 @@ a.card-inner:hover { color: var(--text); }
   .site-header .wrap { height: 45px; justify-content: center; } /* 56px에서 20% 줄임 */
   .nav-scroller { flex: 0 1 auto; max-width: 100%; }
   .site-header nav a { padding: 5px 8px; font-size: .9rem; }
-  .hero { padding: 36px 0 15px; }
+  .hero { padding: 22px 0 15px; } /* 36px에서 40% 줄임 */
   .hero .eyebrow { font-size: .9rem; letter-spacing: .35em; margin-bottom: 6px; }
   .section { padding: 64px 0; }
   .post-inner { flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px 20px; }
