@@ -44,3 +44,6 @@
 @media (max-width: 600px) {
   .design-b .intro-text { padding-left: 14px; }
 }
+
+/* 메뉴 박스 위 가로선 없앰 */
+#menu.section { border-top: 0; }
