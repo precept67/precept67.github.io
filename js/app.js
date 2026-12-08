@@ -553,7 +553,7 @@ function buildHero() {
     <div class="wrap hero-grid">
       <div class="hero-left">
         <div class="hero-name">
-          <p class="hero-title reveal" aria-label="KIM SANGHYUN">KIM<br>SANGHYUN</p>
+          <p class="hero-title name-anim" aria-label="KIM SANGHYUN"><span class="name-line" aria-hidden="true">KIM</span><span class="name-line" aria-hidden="true">SANGHYUN</span></p>
           <div class="rule reveal"></div>
           <p class="lead reveal">&nbsp;</p>
         </div>
@@ -569,9 +569,18 @@ function setLead(items) {
   if (lead) lead.textContent = intro && intro.title ? intro.title : "개인 홈페이지에 오신 것을 환영합니다.";
 }
 
+// 영어 이름: 글꼴이 준비되면 (늦어도 0.8초 뒤) 데이터와 상관없이 바로 부드럽게 나타남
+function startNameAnim() {
+  let done = false;
+  const go = () => { if (done) return; done = true; requestAnimationFrame(() => document.documentElement.classList.add("name-ready")); };
+  if (document.fonts && document.fonts.load) document.fonts.load('700 1em "Noto Serif KR"', "KIM SANGHYUN").then(go, go);
+  setTimeout(go, 800);
+}
+
 async function render() {
   buildChrome();
   buildHero();
+  startNameAnim();
   const p = PAGES.find(x => x.key === page);
 
   if (page === "home") {
