@@ -208,7 +208,7 @@ a.post-inner:hover { color: var(--text); }
 .empty { color: var(--muted); margin: 0; }
 
 /* 홈: 소개 · 좌우명 · 둘러보기 */
-.intro-text p { margin: 0 0 1em; font-size: 1.08rem; }
+.intro-text p { margin: 0 0 15px; font-size: 1.08rem; }
 .motto {
   margin: 15px 0 0; padding: 15px 32px; border-radius: 16px;
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); box-shadow: var(--shadow);
