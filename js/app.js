@@ -22,6 +22,8 @@ const LEVELS = [
 const page = document.body.dataset.page || "home";
 // 첫 화면 소개 영역 디자인(css/design.css)
 document.body.classList.add("design-b");
+// 하위 페이지 디자인(css/pages.css): 파스텔 갤러리
+if (page !== "home") document.body.classList.add("look-b");
 const main = document.getElementById("content");
 
 /* ---------- 공통: 머리말 · 꼬리말 ---------- */
