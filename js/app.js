@@ -36,10 +36,14 @@ function buildChrome() {
   header.innerHTML = `
     <div class="wrap">
       <a class="logo" href="./"><span class="logo-mark"><img src="img/avatar.webp?v=2" alt="" width="160" height="160"></span>김상현</a>
-      <nav aria-label="페이지">
-        ${PAGES.map(p =>
-          `<a href="${p.file}"${p.key === page ? ' aria-current="page"' : ""}>${p.name}</a>`).join("")}
-      </nav>
+      <div class="nav-scroller">
+        <button class="nav-arrow prev" type="button" aria-label="메뉴 왼쪽으로" tabindex="-1">‹</button>
+        <nav aria-label="페이지">
+          ${PAGES.map(p =>
+            `<a href="${p.file}"${p.key === page ? ' aria-current="page"' : ""}>${p.name}</a>`).join("")}
+        </nav>
+        <button class="nav-arrow next" type="button" aria-label="메뉴 오른쪽으로" tabindex="-1">›</button>
+      </div>
     </div>`;
   document.body.prepend(header);
 
@@ -55,6 +59,22 @@ function buildChrome() {
   const nav = header.querySelector("nav");
   const cur = header.querySelector('[aria-current="page"]');
   if (cur) nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.clientWidth / 2;
+
+  // 화면이 좁아 메뉴가 넘치면 양옆 화살표로 좌우 이동
+  const scroller = header.querySelector(".nav-scroller");
+  const updateArrows = () => {
+    const max = nav.scrollWidth - nav.clientWidth;
+    scroller.classList.toggle("can-left", nav.scrollLeft > 2);
+    scroller.classList.toggle("can-right", nav.scrollLeft < max - 2);
+  };
+  header.querySelector(".nav-arrow.prev").addEventListener("click", () =>
+    nav.scrollBy({ left: -nav.clientWidth * 0.6, behavior: "smooth" }));
+  header.querySelector(".nav-arrow.next").addEventListener("click", () =>
+    nav.scrollBy({ left: nav.clientWidth * 0.6, behavior: "smooth" }));
+  nav.addEventListener("scroll", updateArrows, { passive: true });
+  window.addEventListener("resize", updateArrows);
+  if (document.fonts) document.fonts.ready.then(updateArrows);
+  updateArrows();
 
   // Home(·로고)을 누르면 언제나 첫 화면 맨 위, 처음 모습으로
   header.querySelectorAll('a[href="./"]').forEach(a => a.addEventListener("click", e => {
