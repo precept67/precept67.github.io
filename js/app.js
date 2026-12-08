@@ -346,8 +346,33 @@ function renderHome(items, sample) {
   });
 }
 
+// 첫 화면(이름·선·문구·그림): 홈은 index.html에 있고, 다른 페이지는 여기서 같은 모양으로 만듦
+function buildHero() {
+  if (document.querySelector(".hero")) return;
+  const sec = el("section", "hero");
+  sec.innerHTML = `
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <div class="hero-name">
+          <p class="hero-title reveal" aria-label="KIM SANGHYUN">KIM<br>SANGHYUN</p>
+          <div class="rule reveal"></div>
+          <p class="lead reveal">&nbsp;</p>
+        </div>
+      </div>
+      <img class="hero-photo reveal" src="img/profile.webp" alt="김상현 얼굴 그림" width="1036" height="840">
+    </div>`;
+  main.prepend(sec);
+}
+
+function setLead(items) {
+  const intro = items.find(x => x.kind === "intro");
+  const lead = document.querySelector(".hero .lead");
+  if (lead) lead.textContent = intro && intro.title ? intro.title : "개인 홈페이지에 오신 것을 환영합니다.";
+}
+
 async function render() {
   buildChrome();
+  buildHero();
   const p = PAGES.find(x => x.key === page);
 
   if (page === "home") {
@@ -357,11 +382,16 @@ async function render() {
   }
 
   document.title = p.name + " · 김상현";
-  main.append(pageHead(p));
-  const sec = el("section", "section");
+  // 각 페이지 내용은 첫 화면 아래 선에서 시작
+  const sec = el("section", "section page-body");
   const wrap = el("div", "wrap");
   sec.append(wrap);
   main.append(sec);
+  // 화면 읽기용 페이지 제목(눈에는 안 보임)
+  wrap.append(el("h1", "visually-hidden", p.name));
+
+  const profile = loadProfile();
+  profile.then(r => setLead(r.items));
 
   if (page === "posts") {
     try { wrap.append(postList(await loadPosts())); }
@@ -369,7 +399,7 @@ async function render() {
     return observeReveal();
   }
 
-  const { items, sample } = await loadProfile();
+  const { items, sample } = await profile;
   if (sample) wrap.append(sampleBanner());
   const mine = items.filter(x => x.kind === page);
   if (page === "experience" || page === "education") wrap.append(timeline(mine));

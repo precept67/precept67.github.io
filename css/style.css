@@ -81,7 +81,7 @@ a { color: var(--accent); text-decoration: none; }
   font-size: .78rem; letter-spacing: .32em; font-weight: 600;
   color: var(--gold);
 }
-.hero h1 {
+.hero h1, .hero .hero-title {
   margin: 0;
   font-family: var(--serif); font-weight: 700;
   font-size: clamp(2.8rem, 8vw, 4.4rem);
@@ -103,10 +103,10 @@ a { color: var(--accent); text-decoration: none; }
 /* 이름 쪽 묶음: 위 칸(이름·선·문구)과 아래 칸(버튼)을 바깥 줄에 맞추고, 너비는 이름에 맞춤 */
 .hero-left { grid-column: 1; grid-row: 1 / 3; justify-self: end; width: fit-content; display: grid; grid-template-rows: subgrid; justify-items: center; }
 .hero-name { grid-row: 1; align-self: end; display: flex; flex-direction: column; align-items: center; }
-.hero-name h1 { text-align: right; }
+.hero-name h1, .hero-name .hero-title { text-align: right; }
 .hero .eyebrow { margin: 0 0 10px; font-family: var(--serif); font-size: 1.15rem; letter-spacing: .45em; }
 /* 화면이 좁아지면 이름·선·문구·그림이 같은 비율로 작아져 KIM / SANGHYUN 두 줄 모양을 유지 */
-.hero h1 { font-size: min(3.85rem, 5.5vw); letter-spacing: .06em; margin-right: -.06em; line-height: 1.12; white-space: nowrap; }
+.hero h1, .hero .hero-title { font-size: min(3.85rem, 5.5vw); letter-spacing: .06em; margin-right: -.06em; line-height: 1.12; white-space: nowrap; }
 .hero .rule { width: min(96px, 8.57vw); margin: min(22px, 1.96vw) auto min(18px, 1.6vw); }
 .hero-photo { grid-column: 2; grid-row: 1; display: block; width: auto; height: min(400px, 35.7vw); }
 .hero-sub { grid-row: 2; width: 0; min-width: 100%; padding-top: 26px; }
@@ -336,3 +336,6 @@ a.card-inner:hover { color: var(--text); }
   .motto { padding: 15px 24px; }
   .role-list { padding: 15px 20px; }
 }
+
+/* 눈에는 안 보이고 화면 읽기 프로그램만 읽는 글 */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
