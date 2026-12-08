@@ -99,6 +99,7 @@ a { color: var(--accent); text-decoration: none; }
 }
 .hero-name { grid-column: 1; grid-row: 1; justify-self: end; width: fit-content; display: flex; flex-direction: column; align-items: center; }
 .hero-name h1 { text-align: right; }
+.hero-name .name-part { display: inline-block; } /* 'SANGHYUN'이 넘칠 때만 SANG / HYUN으로 나뉨 */
 .hero .eyebrow { margin: 0 0 10px; font-family: var(--serif); font-size: 1.15rem; letter-spacing: .45em; }
 .hero h1 { font-size: clamp(2.42rem, 4.84vw, 3.85rem); letter-spacing: .06em; margin-right: -.06em; line-height: 1.12; }
 .hero .rule { width: 96px; margin: 22px auto 18px; }
