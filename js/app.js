@@ -27,6 +27,8 @@ const LEVELS = [
 ];
 
 const page = document.body.dataset.page || "home";
+// 첫 화면 소개 영역 디자인(css/design.css)
+document.body.classList.add("design-b");
 const main = document.getElementById("content");
 
 /* ---------- 공통: 머리말 · 꼬리말 ---------- */

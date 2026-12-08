@@ -1,0 +1,46 @@
+/* 첫 화면 소개 영역 디자인 (시안 B: 모던 — 여백 · 큰 글자 · 남색 포인트) */
+
+.design-b .role-list {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  padding: 0; background: none; border: 0; box-shadow: none;
+}
+.design-b .role-list li {
+  padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font-weight: 600; font-size: .95rem; box-shadow: 0 1px 2px rgba(42, 38, 34, .04);
+}
+.design-b .role-list li::before { display: none; }
+.design-b .role-list li:first-child { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.design-b .intro-text { padding-left: 20px; border-left: 2px solid var(--accent); }
+.design-b .intro-text p:first-child { font-size: 1.18rem; font-weight: 600; line-height: 1.75; }
+.design-b .intro-text p { color: color-mix(in srgb, var(--text) 86%, var(--bg)); }
+.design-b .motto {
+  background: none; box-shadow: none; border: 0; border-radius: 0; padding: 15px 0;
+  border-top: 1px solid var(--text); border-bottom: 1px solid var(--text);
+}
+.design-b .motto::before {
+  content: "\201C"; display: block; text-align: center; font-family: var(--serif);
+  font-size: 3.4rem; line-height: .7; color: var(--gold); margin-bottom: 4px;
+}
+.design-b .motto::after {
+  content: "\201D"; display: block; text-align: center; font-family: var(--serif);
+  font-size: 3.4rem; line-height: .7; height: .35em; color: var(--gold); margin-top: 12px;
+}
+.design-b .motto-lines p { font-size: 1.45rem; }
+.design-b .motto-verse { border-top: 0; padding-top: 0; }
+.design-b .menu-card {
+  border: 0; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 26px rgba(31, 58, 95, .07);
+  transition: transform .2s, box-shadow .2s;
+}
+.design-b .menu-card:hover { box-shadow: 0 0 0 1px var(--accent), 0 16px 32px rgba(31, 58, 95, .14); }
+.design-b .menu-no { font-size: 1.9rem; line-height: 1; font-weight: 700; color: color-mix(in srgb, var(--accent) 20%, transparent); }
+.design-b .menu-card::after {
+  content: "→"; position: absolute; right: 10px; bottom: 8px; color: var(--accent); font-weight: 700;
+  opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s;
+}
+.design-b .menu-card:hover::after { opacity: 1; transform: none; }
+.design-b .menu-count { background: var(--accent); color: var(--bg); }
+
+@media (max-width: 600px) {
+  .design-b .intro-text { padding-left: 14px; }
+}
