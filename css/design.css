@@ -10,7 +10,7 @@
 }
 .design-b .role-list li::before { display: none; }
 .design-b .role-list li:first-child { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.design-b .intro-text { padding-left: 0; border-left: 0; }
+.design-b .intro-text { padding: 0 5px; border-left: 0; } /* 아래 좌우명 선보다 좌우 5px 안쪽 */
 .design-b .intro-text p { text-align: justify; text-justify: inter-character; }
 .design-b .intro-text p:first-child { font-size: 1.18rem; font-weight: 600; line-height: 1.75; }
 .design-b .intro-text p { color: color-mix(in srgb, var(--text) 86%, var(--bg)); }
