@@ -148,7 +148,7 @@ async function loadTab(key) {
     const get = name => { const i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); };
     return {
       kind: key === "intro" ? (INTRO_KINDS[get("구분")] || "") : key,
-      title: get("제목"), period: get("기간"), body: get("내용"), level: get("수준"), link: get("링크")
+      title: get("제목"), period: get("기간"), body: get("내용"), level: get("수준"), link: get("링크"), image: get("이미지")
     };
   }).filter(x => x.kind && (x.title || x.body));
 }
@@ -157,10 +157,13 @@ async function loadTab(key) {
 async function loadPosts() {
   const url = window.SITE_CONFIG && window.SITE_CONFIG.postsCsvUrl;
   if (!url) return [];
-  const rows = await fetchCsv(url);
-  return rows
-    .filter(r => r[1] && r[1].trim())
-    .map(r => ({ date: (r[0] || "").trim(), title: r[1].trim(), link: (r[2] || "").trim() }))
+  const rows = await fetchCsvWithHead(url);
+  const head = (rows[0] || []).map(h => h.trim());
+  const col = (name, i) => { const k = head.indexOf(name); return k < 0 ? i : k; };
+  const D = col("날짜", 0), T = col("제목", 1), L = col("링크", 2), I = head.indexOf("이미지");
+  return rows.slice(1)
+    .filter(r => r[T] && r[T].trim())
+    .map(r => ({ date: (r[D] || "").trim(), title: r[T].trim(), link: (r[L] || "").trim(), image: I < 0 ? "" : (r[I] || "").trim() }))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -208,6 +211,28 @@ function el(tag, cls, text) {
 }
 function safeLink(s) {
   return /^(https?:\/\/|mailto:|tel:)/i.test(s) ? s : "";
+}
+// 시트 '이미지' 칸 → 그림 주소
+//  · 구글 드라이브 공유 링크(링크가 있는 모든 사용자 보기) → 바로 보이는 주소로 바꿈
+//  · https:// 로 시작하는 그림 주소 → 그대로
+//  · 파일 이름(예: logos.png) → 이 홈피의 img 폴더에서 찾음
+function imageUrl(s) {
+  s = (s || "").trim();
+  if (!s) return "";
+  const m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]{20,})/);
+  if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`;
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^[^\s/\\:]+(\/[^\s/\\:]+)*\.(jpe?g|png|webp|gif|avif|svg)$/i.test(s)) return "img/" + s.replace(/^img\//i, "");
+  return "";
+}
+// 그림 한 장 (못 불러오면 자리를 비움)
+function picture(src, alt, cls) {
+  const box = el("div", cls);
+  const img = el("img");
+  img.src = src; img.alt = alt || ""; img.loading = "lazy"; img.decoding = "async";
+  img.onerror = () => box.remove();
+  box.append(img);
+  return box;
 }
 function paragraphs(text, cls) {
   const box = el("div", cls);
@@ -283,6 +308,8 @@ function timeline(items) {
     const li = el("li", "tl-item reveal");
     li.append(el("span", "tl-period", x.period || ""));
     const box = el("div", "tl-body");
+    const src = imageUrl(x.image);
+    if (src) { li.classList.add("has-image"); box.append(picture(src, x.title, "tl-image")); }
     const link = safeLink(x.link);
     const h = el("h3", "tl-title");
     if (link) {
@@ -307,6 +334,8 @@ function cards(items, cols) {
     const li = el("li", "card reveal" + (link ? " has-link" : ""));
     const inner = el(link ? "a" : "div", "card-inner");
     if (link) { inner.href = link; inner.target = "_blank"; inner.rel = "noopener"; }
+    const src = imageUrl(x.image);
+    if (src) { li.classList.add("has-image"); inner.append(picture(src, x.title, "card-image")); }
     if (x.period) inner.append(el("span", "card-meta", x.period));
     inner.append(el("h3", "card-title", x.title));
     if (x.body) inner.append(paragraphs(x.body, "card-text"));
@@ -326,9 +355,14 @@ function books(items) {
     const li = el("li", "book reveal" + (link ? " has-link" : ""));
     const inner = el(link ? "a" : "div", "book-inner");
     if (link) { inner.href = link; inner.target = "_blank"; inner.rel = "noopener"; }
-    const cover = el("div", "book-cover");
-    cover.setAttribute("aria-hidden", "true");
-    cover.append(el("span", "book-cover-title", x.title), el("span", "book-cover-author", "김상현"));
+    const src = imageUrl(x.image);
+    let cover;
+    if (src) cover = picture(src, x.title + " 표지", "book-cover book-photo");
+    else {
+      cover = el("div", "book-cover");
+      cover.setAttribute("aria-hidden", "true");
+      cover.append(el("span", "book-cover-title", x.title), el("span", "book-cover-author", "김상현"));
+    }
     const info = el("div", "book-info");
     if (x.period) info.append(el("span", "book-status", x.period));
     info.append(el("h3", "card-title", x.title));
@@ -362,7 +396,11 @@ function skills(items) {
     if (!list.length) ul.append(el("li", "skill skill-none", "—"));
     for (const x of list) {
       const li = el("li", "skill");
-      li.append(el("h3", "skill-name", x.title));
+      const src = imageUrl(x.image);
+      const h = el("h3", "skill-name");
+      if (src) h.append(picture(src, "", "skill-icon"));
+      h.append(document.createTextNode(x.title));
+      li.append(h);
       if (x.body) li.append(paragraphs(x.body, "skill-text"));
       ul.append(li);
     }
@@ -415,7 +453,8 @@ function contactList(items) {
     }
     const text = el("span", "contact-text");
     text.append(el("span", "contact-kind", x.title), el("span", "contact-value", value));
-    inner.append(contactIcon(x.title, link), text);
+    const src = imageUrl(x.image);
+    inner.append(src ? picture(src, "", "contact-icon contact-photo") : contactIcon(x.title, link), text);
     if (link) inner.append(el("span", "contact-arrow", "→"));
     li.append(inner);
     ul.append(li);
@@ -431,6 +470,8 @@ function postList(posts) {
     const li = el("li", "post-card reveal" + (link ? " has-link" : ""));
     const inner = el(link ? "a" : "div", "post-inner");
     if (link) { inner.href = link; inner.target = "_blank"; inner.rel = "noopener"; }
+    const src = imageUrl(p.image);
+    if (src) { li.classList.add("has-image"); inner.append(picture(src, p.title, "post-image")); }
     inner.append(el("span", "post-date", formatDate(p.date)), el("span", "post-title", p.title));
     if (link) inner.append(el("span", "post-arrow", "→"));
     li.append(inner);

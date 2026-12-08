@@ -67,3 +67,38 @@ body[data-page="contact"]    { --tone: #b06c9f; }
   .look-b .page-no { font-size: 5rem; right: 12px; }
   .look-b .page-title h1 { font-size: 1.7rem; }
 }
+
+/* ===== 이미지 (시트 '이미지' 칸에 넣었을 때만 나타남) ===== */
+.card-image, .tl-image, .post-image, .skill-icon, .contact-photo, .book-photo { overflow: hidden; background: var(--tone-bg, var(--bg)); }
+.card-image img, .tl-image img, .post-image img, .skill-icon img, .contact-photo img, .book-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 한 일 · 취미 카드: 위쪽에 넓은 사진(16:9), 카드 가장자리까지 */
+.card.has-image::before { z-index: 1; }
+.card-image { aspect-ratio: 16 / 9; margin: -24px -24px 18px; }
+.card.has-link:hover .card-image img { transform: scale(1.03); }
+.card-image img { transition: transform .4s ease; }
+
+/* 경험 · 배움: 제목 오른쪽 작은 사진(기관 로고 등) */
+.tl-item.has-image .tl-body { display: grid; grid-template-columns: 1fr 72px; column-gap: 16px; align-items: start; }
+.tl-item.has-image .tl-body > :not(.tl-image) { grid-column: 1; }
+.tl-image { grid-column: 2; grid-row: 1 / span 3; width: 72px; height: 72px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+
+/* 저서: 실제 표지 사진 */
+.book-photo { padding: 0; background: var(--bg); }
+
+/* 프로그램: 이름 앞 작은 아이콘 */
+.skill-name { display: flex; align-items: center; gap: 8px; }
+.skill-icon { flex: 0 0 24px; height: 24px; border-radius: 6px; background: transparent; }
+.skill-icon img { object-fit: contain; }
+
+/* 연락: 동그라미 아이콘 대신 사진 */
+.contact-photo { padding: 0; }
+
+/* 글: 왼쪽 작은 사진 */
+.post-image { flex: 0 0 88px; height: 60px; border-radius: 10px; }
+
+@media (max-width: 600px) {
+  .tl-item.has-image .tl-body { grid-template-columns: 1fr 56px; }
+  .tl-image { width: 56px; height: 56px; }
+  .post-image { width: 100%; height: auto; aspect-ratio: 16 / 9; flex-basis: auto; }
+}
