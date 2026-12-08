@@ -55,6 +55,22 @@ function buildChrome() {
   const nav = header.querySelector("nav");
   const cur = header.querySelector('[aria-current="page"]');
   if (cur) nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.clientWidth / 2;
+
+  // Home(·로고)을 누르면 언제나 첫 화면 맨 위, 처음 모습으로
+  header.querySelectorAll('a[href="./"]').forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    sessionStorage.setItem("goHome", "1");
+    location.href = new URL("./", location.href).href; // 주소의 #top 등을 지우고 새로 불러오기
+  }));
+}
+
+// 첫 화면을 새로 열 때는 이전 스크롤 위치를 되살리지 않음
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (page === "home" && (sessionStorage.getItem("goHome") || !location.hash)) {
+  sessionStorage.removeItem("goHome");
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  window.scrollTo(0, 0);
 }
 
 /* ---------- 데이터 ---------- */
