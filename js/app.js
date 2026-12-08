@@ -324,8 +324,12 @@ function renderHome(items, sample) {
     if (motto.body) {
       const parts = motto.body.split(/\n+/).filter(Boolean);
       const ref = parts.pop();
-      if (parts.length) q.append(paragraphs(parts.join("\n"), "motto-verse"));
-      q.append(el("cite", null, ref));
+      if (parts.length) {
+        // 출처를 본문 끝에 이어 붙임
+        const verse = paragraphs(parts.join("\n"), "motto-verse");
+        verse.lastElementChild.append(" ", el("cite", null, ref));
+        q.append(verse);
+      } else q.append(el("cite", null, ref));
     }
     wrap.append(q);
   }

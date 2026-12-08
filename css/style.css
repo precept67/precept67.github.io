@@ -230,9 +230,10 @@ a.post-inner:hover { color: var(--text); }
 .motto cite::before { content: "— "; }
 .motto-lines.multi + cite, .motto-lines.multi ~ cite { text-align: center; margin-top: 18px; }
 .motto-lines.multi ~ cite::before { content: none; }
-.motto-verse { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; }
+.motto-verse { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--line); text-align: center; }
+.motto-verse cite { display: inline; margin: 0 0 0 4px; font-size: .85rem; white-space: nowrap; }
+.motto-verse cite::before { content: none; }
 .motto-verse p { margin: 0; font-family: var(--serif); font-size: 1.02rem; line-height: 1.8; color: var(--text); }
-.motto-verse + cite { margin-top: 8px; }
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .menu-card {
   position: relative; display: flex; flex-direction: column; gap: 2px;
