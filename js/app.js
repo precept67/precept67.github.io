@@ -7,7 +7,7 @@ const PAGES = [
   { file: "works.html",      key: "works",      name: "Works", ko: "한 일",    en: "WORKS",      desc: "해 온 일과 만든 것" },
   { file: "books.html",      key: "books",      name: "Books", ko: "저서",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
   { file: "education.html",  key: "education",  name: "Education", ko: "배움",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
-  { file: "skills.html",     key: "skills",     name: "Skills", ko: "프로그램", en: "SKILLS",     desc: "다룰 수 있는 프로그램과 수준" },
+  { file: "skills.html",     key: "skills",     name: "Skills", ko: "프로그램", en: "SKILLS",     desc: "쓰는 프로그램과 사용 정도" },
   { file: "hobbies.html",    key: "hobbies",    name: "Hobbies", ko: "취미",     en: "HOBBIES",    desc: "좋아하는 것들" },
   { file: "posts.html",      key: "posts",      name: "Writing", ko: "글",       en: "WRITING",    desc: "새 글과 소식" },
   { file: "contact.html",    key: "contact",    name: "Contact", ko: "연락",     en: "CONTACT",    desc: "연락하는 방법" }
@@ -382,41 +382,54 @@ function meter(n) {
   return m;
 }
 
-// 프로그램: 상 · 중 · 하 세 칸
+// 프로그램: 프로그램마다 사용 정도를 막대로
+// 수준 칸: 상·중·하, 1~5 숫자, 또는 0~100% 모두 받음
+function usage(level) {
+  const v = String(level || "").trim();
+  const L = LEVELS.find(x => v.startsWith(x.key));
+  if (L) return { pct: [0, 35, 65, 95][L.n], label: L.label };
+  const pct = v.match(/^(\d+(?:\.\d+)?)\s*%$/);
+  if (pct) return { pct: Math.min(100, +pct[1]), label: v };
+  const n = v.match(/^(\d+(?:\.\d+)?)\s*(?:\/\s*5)?$/);
+  if (n && +n[1] <= 5) return { pct: +n[1] * 20, label: n[1] + " / 5" };
+  return { pct: null, label: v };
+}
+
 function skills(items) {
   if (!items.length) return emptyNote();
-  const box = el("div", "skill-columns");
-  for (const L of LEVELS) {
-    const list = items.filter(x => x.level.startsWith(L.key));
-    const col = el("section", "skill-col reveal lv" + L.n);
-    const h = el("h2", "skill-head");
-    h.append(el("span", "level-badge lv" + L.n, L.key), el("span", "skill-head-label", L.label));
-    col.append(h);
-    const ul = el("ul", "skill-list");
-    if (!list.length) ul.append(el("li", "skill skill-none", "—"));
-    for (const x of list) {
-      const li = el("li", "skill");
-      const src = imageUrl(x.image);
-      const h = el("h3", "skill-name");
-      if (src) h.append(picture(src, "", "skill-icon"));
-      h.append(document.createTextNode(x.title));
-      li.append(h);
-      if (x.body) li.append(paragraphs(x.body, "skill-text"));
-      ul.append(li);
+  const list = items.map(x => ({ x, u: usage(x.level) }))
+    .sort((a, b) => (b.u.pct ?? -1) - (a.u.pct ?? -1));
+  const ul = el("ul", "skill-board");
+  for (const { x, u } of list) {
+    const li = el("li", "skill-row reveal");
+    const top = el("div", "skill-top");
+    const name = el("h3", "skill-name");
+    const src = imageUrl(x.image);
+    if (src) name.append(picture(src, "", "skill-icon"));
+    if (x.link) {
+      const a = el("a", "", x.title);
+      a.href = x.link; a.target = "_blank"; a.rel = "noopener";
+      name.append(a);
+    } else name.append(document.createTextNode(x.title));
+    top.append(name);
+    if (u.label) top.append(el("span", "skill-level", u.label));
+    li.append(top);
+    if (u.pct !== null) {
+      const bar = el("div", "usage-bar");
+      bar.setAttribute("role", "meter");
+      bar.setAttribute("aria-valuemin", "0");
+      bar.setAttribute("aria-valuemax", "100");
+      bar.setAttribute("aria-valuenow", String(Math.round(u.pct)));
+      bar.setAttribute("aria-label", x.title + " 사용 정도");
+      const fill = el("span", "usage-fill");
+      fill.style.width = u.pct + "%";
+      bar.append(fill);
+      li.append(bar);
     }
-    col.append(ul);
-    box.append(col);
+    if (x.body) li.append(paragraphs(x.body, "skill-text"));
+    ul.append(li);
   }
-  const wrap = el("div");
-  wrap.append(box);
-  const rest = items.filter(x => !LEVELS.some(L => x.level.startsWith(L.key)));
-  if (rest.length) {
-    const g = el("section", "skill-rest");
-    g.append(el("h2", "skill-head reveal", "그 밖에"));
-    g.append(cards(rest, 2));
-    wrap.append(g);
-  }
-  return wrap;
+  return ul;
 }
 
 // 연락처 아이콘
