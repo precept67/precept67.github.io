@@ -15,7 +15,7 @@ const PAGES = [
 
 // 시트 '프로필' 탭의 '구분' 값 → 페이지
 const KIND = {
-  소개: "intro", 좌우명: "motto", 경험: "experience", 한일: "works", "한 일": "works",
+  소개: "intro", 직함: "role", 좌우명: "motto", 경험: "experience", 한일: "works", "한 일": "works",
   저서: "books", 배움: "education", 학력: "education", 자격: "education",
   프로그램: "skills", 취미: "hobbies", 연락처: "contact", 연락: "contact"
 };
@@ -289,11 +289,40 @@ function renderHome(items, sample) {
   const head = el("div", "section-head reveal");
   head.append(el("span", "section-no", "01"), el("h2", null, "소개"));
   wrap.append(head);
+
+  // 직함 목록
+  const roles = items.filter(x => x.kind === "role");
+  if (roles.length) {
+    const ul = el("ul", "role-list reveal");
+    for (const x of roles) {
+      const li = el("li");
+      const link = safeLink(x.link);
+      if (link) {
+        const a = el("a", null, x.title + " ↗");
+        a.href = link; a.target = "_blank"; a.rel = "noopener";
+        li.append(a);
+      } else li.textContent = x.title;
+      ul.append(li);
+    }
+    wrap.append(ul);
+  }
+
   const bodyText = intro.map(x => x.body).filter(Boolean).join("\n");
   wrap.append(bodyText ? paragraphs(bodyText, "intro-text reveal") : emptyNote());
+
+  // 좌우명: 여러 줄 가능, '원문(읽기)' 꼴이면 읽기를 작게
   if (motto) {
     const q = el("blockquote", "motto reveal");
-    q.append(el("p", null, motto.title));
+    const lines = motto.title.split(/\n+/).filter(Boolean);
+    const box = el("div", "motto-lines" + (lines.length > 1 ? " multi" : ""));
+    for (const line of lines) {
+      const m = line.match(/^(.+?)\s*[(（]([^)）]+)[)）]\s*$/);
+      const p = el("p");
+      if (m) p.append(el("span", "motto-han", m[1]), el("span", "motto-read", m[2]));
+      else p.textContent = line;
+      box.append(p);
+    }
+    q.append(box);
     if (motto.body) q.append(el("cite", null, motto.body));
     wrap.append(q);
   }
