@@ -128,9 +128,45 @@ async function fetchCsv(url) {
   if (/^\s*</.test(text)) throw new Error("not csv"); // 게시되지 않은 탭이면 HTML이 옴
   return parseCsv(text).slice(1); // 첫 줄은 머리글
 }
+async function fetchCsvWithHead(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(res.status);
+  const text = await res.text();
+  if (/^\s*</.test(text)) throw new Error("not csv");
+  return parseCsv(text);
+}
 
-// 프로필 탭 열 순서: 구분, 제목, 기간, 내용, 수준, 링크
-async function loadProfile() {
+// 메뉴별 시트 탭 (탭 이름은 config.js의 tabs와 같아야 함)
+const TABS = { intro: "소개", experience: "경험", works: "한일", books: "저서", education: "배움", skills: "프로그램", hobbies: "취미", contact: "연락처" };
+const INTRO_KINDS = { 소개: "intro", 직함: "role", 좌우명: "motto" };
+
+// 탭 하나 읽기: 첫 줄 머리글(제목·기간·내용·수준·링크, 소개 탭은 구분도)로 칸을 찾음
+async function loadTab(key) {
+  const c = window.SITE_CONFIG || {};
+  const gid = c.tabs && c.tabs[TABS[key]];
+  if (!c.sheetPubUrl || gid == null) throw new Error("no tab " + key);
+  const rows = await fetchCsvWithHead(`${c.sheetPubUrl}?gid=${gid}&single=true&output=csv`);
+  const head = (rows[0] || []).map(h => h.trim());
+  return rows.slice(1).map(r => {
+    const get = name => { const i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); };
+    return {
+      kind: key === "intro" ? (INTRO_KINDS[get("구분")] || "") : key,
+      title: get("제목"), period: get("기간"), body: get("내용"), level: get("수준"), link: get("링크")
+    };
+  }).filter(x => x.kind && (x.title || x.body));
+}
+
+// 필요한 탭들을 함께 읽음. 못 읽으면 예전 '프로필' 탭, 그것도 안 되면 예시
+async function loadProfile(keys = Object.keys(TABS)) {
+  try {
+    const parts = await Promise.all(keys.map(loadTab));
+    return { items: parts.flat(), sample: false };
+  } catch (e) { /* 아래 예전 방식으로 */ }
+  return loadOldProfile();
+}
+
+// 예전 '프로필' 탭 열 순서: 구분, 제목, 기간, 내용, 수준, 링크
+async function loadOldProfile() {
   const url = window.SITE_CONFIG && window.SITE_CONFIG.profileCsvUrl;
   if (!url) return { items: window.SAMPLE_PROFILE, sample: true };
   try {
@@ -514,7 +550,7 @@ async function render() {
   main.append(sec);
   wrap.append(pageTitle(p));
 
-  const profile = loadProfile();
+  const profile = loadProfile(page in TABS ? ["intro", page] : ["intro"]);
   profile.then(r => setLead(r.items));
 
   if (page === "posts") {
