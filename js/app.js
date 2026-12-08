@@ -3,14 +3,14 @@
 
 const PAGES = [
   { file: "./",              key: "home",       name: "홈" },
-  { file: "experience.html", key: "experience", name: "경험",     en: "EXPERIENCE", desc: "걸어온 길" },
-  { file: "works.html",      key: "works",      name: "한 일",    en: "WORKS",      desc: "해 온 일과 만든 것" },
-  { file: "books.html",      key: "books",      name: "저서",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
-  { file: "education.html",  key: "education",  name: "배움",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
-  { file: "skills.html",     key: "skills",     name: "프로그램", en: "SKILLS",     desc: "다룰 수 있는 프로그램과 수준" },
-  { file: "hobbies.html",    key: "hobbies",    name: "취미",     en: "HOBBIES",    desc: "좋아하는 것들" },
-  { file: "posts.html",      key: "posts",      name: "글",       en: "WRITING",    desc: "새 글과 소식" },
-  { file: "contact.html",    key: "contact",    name: "연락",     en: "CONTACT",    desc: "연락하는 방법" }
+  { file: "experience.html", key: "experience", name: "Experience",     en: "EXPERIENCE", desc: "걸어온 길" },
+  { file: "works.html",      key: "works",      name: "Works",    en: "WORKS",      desc: "해 온 일과 만든 것" },
+  { file: "books.html",      key: "books",      name: "Books",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
+  { file: "education.html",  key: "education",  name: "Education",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
+  { file: "skills.html",     key: "skills",     name: "Skills", en: "SKILLS",     desc: "다룰 수 있는 프로그램과 수준" },
+  { file: "hobbies.html",    key: "hobbies",    name: "Hobbies",     en: "HOBBIES",    desc: "좋아하는 것들" },
+  { file: "posts.html",      key: "posts",      name: "Writing",       en: "WRITING",    desc: "새 글과 소식" },
+  { file: "contact.html",    key: "contact",    name: "Contact",     en: "CONTACT",    desc: "연락하는 방법" }
 ];
 
 // 시트 '프로필' 탭의 '구분' 값 → 페이지
