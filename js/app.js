@@ -412,7 +412,7 @@ const LOGO_SITES = [
   [/깃허브|github/i, "github.com"],
   [/인디자인|indesign/i, "adobe.com"],
   [/포토샵|photoshop/i, "adobe.com"],
-  [/일러스트레이터|illustrator/i, "adobe.com"],
+  [/일러스트|illustrator/i, "adobe.com"],
   [/아크로뱃|acrobat/i, "adobe.com"],
   [/노션|notion/i, "notion.so"],
   [/엑셀|excel/i, "microsoft.com"],
