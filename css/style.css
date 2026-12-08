@@ -91,7 +91,9 @@ a { color: var(--accent); text-decoration: none; }
 .lead { margin: 0 auto; max-width: 30em; color: var(--muted); font-size: 1.12rem; }
 .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
 /* 첫 화면: 이름 왼쪽 · 그림 오른쪽, 그림 아래끝 = 이름 밑줄 */
-.hero { padding: 64px 0 88px; text-align: left; }
+.hero { padding: 64px 0 15px; text-align: left; }
+/* 첫 화면 아래 선: 위(버튼)·아래(소개 제목)와 15px */
+.hero + .section { padding-top: 15px; }
 .hero-grid {
   max-width: 1120px;
   display: grid; grid-template-columns: auto auto; justify-content: center;
@@ -306,7 +308,7 @@ a.card-inner:hover { color: var(--text); }
   .wrap { padding: 0 16px; }
   .logo-mark { display: none; }
   .site-header nav a { padding: 6px 9px; }
-  .hero { padding: 36px 0 64px; }
+  .hero { padding: 36px 0 15px; }
   .hero-grid { grid-template-columns: 1fr 44%; column-gap: 10px; }
   .hero-photo { width: 100%; height: auto; }
   .hero .eyebrow { font-size: .9rem; letter-spacing: .35em; margin-bottom: 6px; }
