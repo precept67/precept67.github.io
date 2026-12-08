@@ -94,7 +94,7 @@ a { color: var(--accent); text-decoration: none; }
 .hero { padding: 64px 0 88px; text-align: left; }
 .hero-grid {
   max-width: 1120px;
-  display: grid; grid-template-columns: 1fr auto;
+  display: grid; grid-template-columns: auto auto; justify-content: center;
   column-gap: 10px; align-items: end;
 }
 .hero-name { grid-column: 1; grid-row: 1; justify-self: end; width: fit-content; display: flex; flex-direction: column; align-items: center; }
@@ -104,7 +104,7 @@ a { color: var(--accent); text-decoration: none; }
 .hero h1 { font-size: clamp(2.42rem, 4.84vw, 3.85rem); letter-spacing: .06em; margin-right: -.06em; line-height: 1.12; }
 .hero .rule { width: 96px; margin: 22px auto 18px; }
 .hero-photo { grid-column: 2; grid-row: 1; display: block; width: auto; height: 400px; }
-.hero-sub { grid-column: 1; grid-row: 2; padding-top: 26px; }
+.hero-sub { grid-column: 1 / -1; grid-row: 2; padding-top: 26px; }
 .hero .lead { margin: 0; width: 0; min-width: 100%; text-align: center; line-height: 1.5; }
 .hero .hero-actions { justify-content: flex-start; margin-top: 30px; }
 
