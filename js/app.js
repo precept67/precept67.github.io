@@ -52,7 +52,6 @@ function buildChrome() {
   footer.innerHTML = `
     <div class="wrap">
       <span>© ${new Date().getFullYear()} 김상현</span>
-      <a href="#top">맨 위로 ↑</a>
     </div>`;
   document.body.append(footer);
 
