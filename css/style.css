@@ -213,7 +213,7 @@ a.post-inner:hover { color: var(--text); }
   background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); box-shadow: var(--shadow);
 }
 .motto p { margin: 0; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.6; }
-.motto-lines.multi { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 40px; }
+.motto-lines.multi { display: grid; grid-template-columns: max-content; gap: 6px; }
 .motto-lines p { margin: 0; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.6; }
 .motto-han { letter-spacing: .12em; }
 .motto-read { margin-left: 8px; color: var(--muted); font-family: var(--sans); font-size: .85rem; font-weight: 500; letter-spacing: .04em; }
@@ -327,6 +327,5 @@ a.card-inner:hover { color: var(--text); }
   .contact-row { flex-direction: column; gap: 2px; padding: 16px 20px; }
   .contact-kind { flex-basis: auto; }
   .motto { padding: 22px 24px; }
-  .motto-lines.multi { grid-template-columns: max-content; }
   .role-list { padding: 18px 20px; }
 }
