@@ -2,7 +2,7 @@
 // 각 페이지의 <body data-page="..."> 값을 보고 알맞은 내용을 그립니다.
 
 const PAGES = [
-  { file: "./",              key: "home",       name: "홈" },
+  { file: "./",              key: "home",       name: "Home" },
   { file: "experience.html", key: "experience", name: "Experience",     en: "EXPERIENCE", desc: "걸어온 길" },
   { file: "works.html",      key: "works",      name: "Works",    en: "WORKS",      desc: "해 온 일과 만든 것" },
   { file: "books.html",      key: "books",      name: "Books",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
@@ -37,7 +37,7 @@ function buildChrome() {
     <div class="wrap">
       <a class="logo" href="./"><span class="logo-mark"><img src="img/avatar.webp?v=2" alt="" width="160" height="160"></span>김상현</a>
       <nav aria-label="페이지">
-        ${PAGES.filter(p => p.key !== "home").map(p =>
+        ${PAGES.map(p =>
           `<a href="${p.file}"${p.key === page ? ' aria-current="page"' : ""}>${p.name}</a>`).join("")}
       </nav>
     </div>`;
