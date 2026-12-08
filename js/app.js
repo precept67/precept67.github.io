@@ -58,7 +58,7 @@ function buildChrome() {
 
   const nav = header.querySelector("nav");
   const cur = header.querySelector('[aria-current="page"]');
-  if (cur) nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.clientWidth / 2;
+
 
   // 화면이 좁아 메뉴가 넘치면 양옆 화살표로 좌우 이동
   const scroller = header.querySelector(".nav-scroller");
@@ -71,10 +71,20 @@ function buildChrome() {
     nav.scrollBy({ left: -nav.clientWidth * 0.6, behavior: "smooth" }));
   header.querySelector(".nav-arrow.next").addEventListener("click", () =>
     nav.scrollBy({ left: nav.clientWidth * 0.6, behavior: "smooth" }));
+  // 넓이가 바뀌면 화살표를 뺀 상태로 다시 재서, 메뉴가 다 들어가면 화살표를 없앰
+  const refit = () => {
+    const sl = nav.scrollLeft;
+    scroller.classList.remove("can-left", "can-right");
+    if (nav.scrollWidth - nav.clientWidth <= 1) return;
+    nav.scrollTo({ left: sl, behavior: "instant" });
+    updateArrows();
+  };
   nav.addEventListener("scroll", updateArrows, { passive: true });
-  window.addEventListener("resize", updateArrows);
-  if (document.fonts) document.fonts.ready.then(updateArrows);
-  updateArrows();
+  window.addEventListener("resize", refit);
+  if (document.fonts) document.fonts.ready.then(refit);
+  refit();
+  // 지금 페이지 메뉴를 가운데로
+  if (cur) { nav.scrollTo({ left: cur.offsetLeft - nav.clientWidth / 2 + cur.clientWidth / 2, behavior: "instant" }); updateArrows(); }
 
   // Home(·로고)을 누르면 언제나 첫 화면 맨 위, 처음 모습으로
   header.querySelectorAll('a[href="./"]').forEach(a => a.addEventListener("click", e => {
