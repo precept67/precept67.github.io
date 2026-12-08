@@ -464,3 +464,8 @@ a.contact-inner:hover { color: var(--text); }
   body:not([data-page="home"]) .hero-photo { height: min(200px, 17.85vw); }
   body:not([data-page="home"]) .hero .lead { font-size: clamp(11px, 1.1vw, .9rem); }
 }
+
+/* ===== 선과 박스 사이, 박스와 박스 사이: 모두 5px ===== */
+.hero + .section { padding-top: 5px; padding-bottom: 5px; } /* 사진 밑 선 ↔ 첫 박스, 마지막 박스 ↔ 꼬리말 선 */
+#menu { padding-bottom: 5px; }                               /* 홈 메뉴 박스 ↔ 꼬리말 선 */
+.menu-grid { gap: 5px; }                                     /* 홈 메뉴 박스끼리 */
