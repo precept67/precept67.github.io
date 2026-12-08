@@ -3,14 +3,14 @@
 
 const PAGES = [
   { file: "./",              key: "home",       name: "Home" },
-  { file: "experience.html", key: "experience", name: "Experience",     en: "EXPERIENCE", desc: "걸어온 길" },
-  { file: "works.html",      key: "works",      name: "Works",    en: "WORKS",      desc: "해 온 일과 만든 것" },
-  { file: "books.html",      key: "books",      name: "Books",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
-  { file: "education.html",  key: "education",  name: "Education",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
-  { file: "skills.html",     key: "skills",     name: "Skills", en: "SKILLS",     desc: "다룰 수 있는 프로그램과 수준" },
-  { file: "hobbies.html",    key: "hobbies",    name: "Hobbies",     en: "HOBBIES",    desc: "좋아하는 것들" },
-  { file: "posts.html",      key: "posts",      name: "Writing",       en: "WRITING",    desc: "새 글과 소식" },
-  { file: "contact.html",    key: "contact",    name: "Contact",     en: "CONTACT",    desc: "연락하는 방법" }
+  { file: "experience.html", key: "experience", name: "Experience", ko: "경험",     en: "EXPERIENCE", desc: "걸어온 길" },
+  { file: "works.html",      key: "works",      name: "Works", ko: "한 일",    en: "WORKS",      desc: "해 온 일과 만든 것" },
+  { file: "books.html",      key: "books",      name: "Books", ko: "저서",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
+  { file: "education.html",  key: "education",  name: "Education", ko: "배움",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
+  { file: "skills.html",     key: "skills",     name: "Skills", ko: "프로그램", en: "SKILLS",     desc: "다룰 수 있는 프로그램과 수준" },
+  { file: "hobbies.html",    key: "hobbies",    name: "Hobbies", ko: "취미",     en: "HOBBIES",    desc: "좋아하는 것들" },
+  { file: "posts.html",      key: "posts",      name: "Writing", ko: "글",       en: "WRITING",    desc: "새 글과 소식" },
+  { file: "contact.html",    key: "contact",    name: "Contact", ko: "연락",     en: "CONTACT",    desc: "연락하는 방법" }
 ];
 
 // 시트 '프로필' 탭의 '구분' 값 → 페이지
@@ -356,7 +356,7 @@ function renderHome(items, sample) {
   PAGES.filter(p => p.key !== "home").forEach((p, i) => {
     const a = el("a", "menu-card reveal");
     a.href = p.file;
-    a.append(el("span", "menu-no", String(i + 1).padStart(2, "0")), el("span", "menu-name", p.name), el("span", "menu-desc", p.desc));
+    a.append(el("span", "menu-no", String(i + 1).padStart(2, "0")), (() => { const n = el("span", "menu-name", p.name); n.append(el("span", "menu-ko", p.ko)); return n; })(), el("span", "menu-desc", p.desc));
     if (counts[p.key]) a.append(el("span", "menu-count", counts[p.key] + "개"));
     menu.append(a);
   });
