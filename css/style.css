@@ -317,8 +317,9 @@ a.card-inner:hover { color: var(--text); }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .wrap { padding: 0 16px; }
-  .logo-mark { display: none; }
-  .site-header nav a { padding: 6px 9px; }
+  .site-header .logo { display: none; } /* 폰: 이름 숨기고 메뉴만 */
+  .site-header nav { margin: 0 auto; max-width: 100%; padding: 0; }
+  .site-header nav a { padding: 6px 5px; }
   .hero { padding: 36px 0 15px; }
   .hero .eyebrow { font-size: .9rem; letter-spacing: .35em; margin-bottom: 6px; }
   .section { padding: 64px 0; }
