@@ -46,4 +46,4 @@
 }
 
 /* 메뉴 박스 위 가로선 없앰 */
-#menu.section { border-top: 0; }
+#menu.section { border-top: 0; padding-top: 0; } /* 좌우명 아래 선과 박스 사이 15px (소개 칸 아래 여백만) */
