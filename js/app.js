@@ -13,13 +13,6 @@ const PAGES = [
   { file: "contact.html",    key: "contact",    name: "Contact", ko: "연락",     en: "CONTACT",    desc: "연락하는 방법" }
 ];
 
-// 시트 '프로필' 탭의 '구분' 값 → 페이지
-const KIND = {
-  소개: "intro", 직함: "role", 좌우명: "motto", 경험: "experience", 한일: "works", "한 일": "works",
-  저서: "books", 배움: "education", 학력: "education", 자격: "education",
-  프로그램: "skills", 취미: "hobbies", 연락처: "contact", 연락: "contact"
-};
-
 const LEVELS = [
   { key: "상", label: "능숙하게 다룹니다", n: 3 },
   { key: "중", label: "필요한 일은 해냅니다", n: 2 },
@@ -158,37 +151,6 @@ async function loadTab(key) {
   }).filter(x => x.kind && (x.title || x.body));
 }
 
-// 필요한 탭들을 함께 읽음. 못 읽으면 예전 '프로필' 탭, 그것도 안 되면 예시
-async function loadProfile(keys = Object.keys(TABS)) {
-  try {
-    const parts = await Promise.all(keys.map(loadTab));
-    return { items: parts.flat(), sample: false };
-  } catch (e) { /* 아래 예전 방식으로 */ }
-  return loadOldProfile();
-}
-
-// 예전 '프로필' 탭 열 순서: 구분, 제목, 기간, 내용, 수준, 링크
-async function loadOldProfile() {
-  const url = window.SITE_CONFIG && window.SITE_CONFIG.profileCsvUrl;
-  if (!url) return { items: window.SAMPLE_PROFILE, sample: true };
-  try {
-    const rows = await fetchCsv(url);
-    const items = rows
-      .map(r => ({
-        kind: KIND[(r[0] || "").trim()] || "",
-        title: (r[1] || "").trim(),
-        period: (r[2] || "").trim(),
-        body: (r[3] || "").trim(),
-        level: (r[4] || "").trim(),
-        link: (r[5] || "").trim()
-      }))
-      .filter(x => x.kind && (x.title || x.body));
-    return { items, sample: false };
-  } catch (e) {
-    return { items: window.SAMPLE_PROFILE, sample: true };
-  }
-}
-
 // 글 탭 열 순서: 날짜, 제목, 링크
 async function loadPosts() {
   const url = window.SITE_CONFIG && window.SITE_CONFIG.postsCsvUrl;
@@ -222,8 +184,8 @@ async function withProfile(keys, draw, early) {
     const now = JSON.stringify(parts);
     if (now !== shown) { shown = now; draw(parts.flat(), false, false); }
     return;
-  } catch (e) { /* 새 탭을 못 읽으면 아래로 */ }
-  if (!shown) { const r = await loadOldProfile(); draw(r.items, r.sample, false); }
+  } catch (e) { /* 탭을 못 읽으면 아래로 */ }
+  if (!shown) draw(window.SAMPLE_PROFILE || [], true, false); // 저장본도 없으면 예시
 }
 
 // 다시 그릴 때는 나타나는 효과 없이 바로 보이게
@@ -308,7 +270,7 @@ function pageHead(p) {
 
 function sampleBanner() {
   return el("p", "sample-note reveal",
-    "지금 보이는 내용은 예시입니다. 구글 시트 '홈피 데이터'의 '프로필' 탭을 고치면 이곳이 바뀝니다.");
+    "지금 보이는 내용은 예시입니다. 구글 시트 '홈피 데이터'의 메뉴별 탭을 고치면 이곳이 바뀝니다.");
 }
 
 // 기간이 있는 줄 목록 (경험 · 배움)
