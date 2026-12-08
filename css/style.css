@@ -239,7 +239,8 @@ a.post-inner:hover { color: var(--text); }
 .motto-verse cite { display: inline; margin: 0 0 0 4px; font-size: .85rem; white-space: nowrap; }
 .motto-verse cite::before { content: none; }
 .motto-verse p { margin: 0; font-family: var(--serif); font-size: 1.02rem; line-height: 1.8; color: var(--text); }
-.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 600px) { .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #menu { padding-top: 15px; padding-bottom: 15px; } /* 위 구분선·아래 꼬리말 선과 카드 사이 15px */
 .menu-card {
   position: relative; display: flex; flex-direction: column; gap: 2px;
