@@ -227,8 +227,11 @@ a.post-inner:hover { color: var(--text); }
 .role-list a:hover { color: var(--accent); border-color: var(--accent); }
 .motto cite { display: block; margin-top: 10px; color: var(--muted); font-style: normal; font-size: .9rem; }
 .motto cite::before { content: "— "; }
-.motto-lines.multi + cite { text-align: center; margin-top: 18px; }
-.motto-lines.multi + cite::before { content: none; }
+.motto-lines.multi + cite, .motto-lines.multi ~ cite { text-align: center; margin-top: 18px; }
+.motto-lines.multi ~ cite::before { content: none; }
+.motto-verse { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; }
+.motto-verse p { margin: 0; font-family: var(--serif); font-size: 1.02rem; line-height: 1.8; color: var(--text); }
+.motto-verse + cite { margin-top: 8px; }
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .menu-card {
   position: relative; display: flex; flex-direction: column; gap: 2px;

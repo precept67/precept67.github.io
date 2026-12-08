@@ -9,7 +9,7 @@ window.SAMPLE_PROFILE = [
   {"kind": "role", "title": "앱 개발자"},
   {"kind": "role", "title": "페이스북 ‘구글어스성경지도’ 그룹 운영자", "link": "https://www.facebook.com/groups/635811829873846"},
   {"kind": "role", "title": "페이스북 ‘로고스성경소프트웨어 사용자모임’ 그룹 운영자"},
-  {"kind": "motto", "title": "踏雪野中去(답설야중거)\n不須胡亂行(불수호란행)\n今日我行跡(금일아행적)\n遂作後人程(수작후인정)", "body": "벧전 2:21"},
+  {"kind": "motto", "title": "踏雪野中去(답설야중거)\n不須胡亂行(불수호란행)\n今日我行跡(금일아행적)\n遂作後人程(수작후인정)", "body": "이를 위하여 너희가 부르심을 입었으니 그리스도도 너희를 위하여 고난을 받으사 너희에게 본을 끼쳐 그 자취를 따라오게 하려 하셨느니라\n벧전 2:21 (개역한글)"},
   { kind: "experience", title: "주빌리안커뮤니티", period: "0000 – 현재", body: "맡은 일을 적어 주세요." },
   { kind: "experience", title: "도서출판 J&G", period: "0000 – 현재", body: "맡은 일을 적어 주세요." },
   { kind: "works", title: "성경 족보 앱", period: "2026", body: "성경 인물의 족보를 살펴보는 앱을 만들었습니다." },

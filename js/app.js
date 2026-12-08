@@ -77,7 +77,7 @@ function parseCsv(text) {
 }
 
 async function fetchCsv(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { cache: "no-store" }); // 시트를 고치면 바로 보이도록 브라우저 사본을 쓰지 않음
   if (!res.ok) throw new Error(res.status);
   const text = await res.text();
   if (/^\s*</.test(text)) throw new Error("not csv"); // 게시되지 않은 탭이면 HTML이 옴
@@ -323,7 +323,13 @@ function renderHome(items, sample) {
       box.append(p);
     }
     q.append(box);
-    if (motto.body) q.append(el("cite", null, motto.body));
+    // 내용 칸: 마지막 줄은 출처, 그 앞 줄들은 성경 본문
+    if (motto.body) {
+      const parts = motto.body.split(/\n+/).filter(Boolean);
+      const ref = parts.pop();
+      if (parts.length) q.append(paragraphs(parts.join("\n"), "motto-verse"));
+      q.append(el("cite", null, ref));
+    }
     wrap.append(q);
   }
 
