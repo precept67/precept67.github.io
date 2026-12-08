@@ -46,8 +46,9 @@ a { color: var(--accent); text-decoration: none; }
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: saturate(160%) blur(12px);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
-  border-bottom: 1px solid var(--line);
 }
+/* 메뉴 줄 아래 선: 화면 폭의 80%, 가운데 */
+.site-header::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 1px; background: var(--line); }
 .site-header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 700; font-size: 1.1rem; color: var(--text); }
 .logo-mark {
