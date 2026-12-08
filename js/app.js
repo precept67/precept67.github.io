@@ -35,7 +35,7 @@ function buildChrome() {
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap">
-      <a class="logo" href="./"><span class="logo-mark">김</span>김상현</a>
+      <a class="logo" href="./"><span class="logo-mark"><img src="img/avatar.webp" alt="" width="160" height="160"></span>김상현</a>
       <nav aria-label="페이지">
         ${PAGES.filter(p => p.key !== "home").map(p =>
           `<a href="${p.file}"${p.key === page ? ' aria-current="page"' : ""}>${p.name}</a>`).join("")}
