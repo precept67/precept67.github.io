@@ -200,6 +200,41 @@ async function loadPosts() {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/* ---------- 빠르게 보여 주기 ----------
+   한 번 받은 시트 내용은 이 브라우저에 저장해 두었다가 다음에 바로 보여 주고,
+   뒤에서 새 내용을 받아 달라졌으면 다시 그림 */
+const CACHE_PREFIX = "hp1:";
+function cacheGet(k) { try { const v = localStorage.getItem(CACHE_PREFIX + k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function cacheSet(k, v) { try { localStorage.setItem(CACHE_PREFIX + k, JSON.stringify(v)); } catch (e) { /* 저장 못 해도 그냥 진행 */ } }
+
+// keys 탭들을 읽어 draw(items, sample, partial)를 부름. early 탭이 먼저 오면 그것만으로 한 번 그려 봄(홈의 '소개')
+async function withProfile(keys, draw, early) {
+  const saved = keys.map(k => cacheGet("tab:" + k));
+  let shown = null;
+  if (saved.every(Boolean)) { shown = JSON.stringify(saved); draw(saved.flat(), false, false); }
+  const jobs = keys.map(loadTab);
+  if (!shown && early && keys.includes(early)) {
+    jobs[keys.indexOf(early)].then(part => { if (!shown) draw(part, false, true); }).catch(() => {});
+  }
+  try {
+    const parts = await Promise.all(jobs);
+    parts.forEach((part, i) => cacheSet("tab:" + keys[i], part));
+    const now = JSON.stringify(parts);
+    if (now !== shown) { shown = now; draw(parts.flat(), false, false); }
+    return;
+  } catch (e) { /* 새 탭을 못 읽으면 아래로 */ }
+  if (!shown) { const r = await loadOldProfile(); draw(r.items, r.sample, false); }
+}
+
+// 다시 그릴 때는 나타나는 효과 없이 바로 보이게
+let drawnOnce = false;
+function afterDraw() {
+  if (performance.mark) performance.mark("hp-drawn");
+  if (drawnOnce) document.querySelectorAll(".reveal:not(.in)").forEach(e => e.classList.add("in"));
+  else observeReveal();
+  drawnOnce = true;
+}
+
 /* ---------- 그리기 도구 ---------- */
 function el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -498,6 +533,7 @@ function renderHome(items, sample) {
   }
 
   const menu = document.getElementById("menu-grid");
+  menu.innerHTML = "";
   const counts = {};
   items.forEach(x => { counts[x.kind] = (counts[x.kind] || 0) + 1; });
   PAGES.filter(p => p.key !== "home").forEach((p, i) => {
@@ -539,40 +575,48 @@ async function render() {
   const p = PAGES.find(x => x.key === page);
 
   if (page === "home") {
-    const { items, sample } = await loadProfile();
-    renderHome(items, sample);
-    return observeReveal();
+    withProfile(Object.keys(TABS), (items, sample) => { renderHome(items, sample); afterDraw(); }, "intro");
+    return;
   }
 
   document.title = p.name + " · 김상현";
   // 각 페이지 내용은 첫 화면 아래 선에서 시작
   const sec = el("section", "section page-body");
   const wrap = el("div", "wrap");
+  const body = el("div", "page-content");
+  const nav = pager(p);
   sec.append(wrap);
   main.append(sec);
-  wrap.append(pageTitle(p));
-
-  const profile = loadProfile(page in TABS ? ["intro", page] : ["intro"]);
-  profile.then(r => setLead(r.items));
+  wrap.append(pageTitle(p), body, nav);
 
   if (page === "posts") {
-    try { wrap.append(postList(await loadPosts())); }
-    catch (e) { wrap.append(emptyNote("글을 불러오지 못했습니다.")); }
-    wrap.append(pager(p));
-    return observeReveal();
+    withProfile(["intro"], items => setLead(items));
+    const drawPosts = list => { body.innerHTML = ""; body.append(postList(list)); afterDraw(); };
+    const saved = cacheGet("posts");
+    if (saved) drawPosts(saved);
+    try {
+      const list = await loadPosts();
+      cacheSet("posts", list);
+      if (JSON.stringify(list) !== JSON.stringify(saved)) drawPosts(list);
+    } catch (e) {
+      if (!saved) { body.innerHTML = ""; body.append(emptyNote("글을 불러오지 못했습니다.")); afterDraw(); }
+    }
+    return;
   }
 
-  const { items, sample } = await profile;
-  if (sample) wrap.append(sampleBanner());
-  const mine = items.filter(x => x.kind === page);
-  if (page === "experience" || page === "education") wrap.append(timeline(mine));
-  else if (page === "skills") wrap.append(skills(mine));
-  else if (page === "contact") wrap.append(contactList(mine));
-  else if (page === "books") wrap.append(books(mine));
-  else if (page === "hobbies") wrap.append(cards(mine, 3));
-  else wrap.append(cards(mine, 2));
-  wrap.append(pager(p));
-  observeReveal();
+  withProfile(page in TABS ? ["intro", page] : ["intro"], (items, sample) => {
+    setLead(items);
+    body.innerHTML = "";
+    if (sample) body.append(sampleBanner());
+    const mine = items.filter(x => x.kind === page);
+    if (page === "experience" || page === "education") body.append(timeline(mine));
+    else if (page === "skills") body.append(skills(mine));
+    else if (page === "contact") body.append(contactList(mine));
+    else if (page === "books") body.append(books(mine));
+    else if (page === "hobbies") body.append(cards(mine, 3));
+    else body.append(cards(mine, 2));
+    afterDraw();
+  });
 }
 
 /* ---------- 나타나는 효과 ---------- */
