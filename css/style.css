@@ -435,3 +435,12 @@ a.contact-inner:hover { color: var(--text); }
   .book-cover { flex-basis: 80px; }
 }
 .timeline.panel .tl-item::before { background: var(--surface); }
+
+/* 하위 페이지: 첫 화면(이름·사진)을 홈의 절반 크기로 (폰은 원래도 작아서 그대로) */
+@media (min-width: 601px) {
+  body:not([data-page="home"]) .hero { padding-top: 28px; }
+  body:not([data-page="home"]) .hero h1, body:not([data-page="home"]) .hero .hero-title { font-size: min(1.93rem, 2.75vw); }
+  body:not([data-page="home"]) .hero .rule { width: min(48px, 4.3vw); margin: min(11px, 1vw) auto min(9px, .8vw); }
+  body:not([data-page="home"]) .hero-photo { height: min(200px, 17.85vw); }
+  body:not([data-page="home"]) .hero .lead { font-size: clamp(11px, 1.1vw, .9rem); }
+}
