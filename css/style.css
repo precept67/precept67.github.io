@@ -220,7 +220,7 @@ a.post-inner:hover { color: var(--text); }
 .motto-lines p { margin: 0; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.6; }
 .motto-han { letter-spacing: .12em; }
 .motto-read { margin-left: 8px; color: var(--muted); font-family: var(--sans); font-size: .85rem; font-weight: 500; letter-spacing: .04em; }
-.role-list { list-style: none; margin: 0 0 32px; padding: 22px 26px; display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.role-list { list-style: none; margin: 0 0 32px; padding: 15px 26px; display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
 .role-list li { position: relative; padding-left: 18px; font-weight: 600; }
 .role-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .role-list a { color: var(--text); border-bottom: 1px solid var(--line); }
@@ -330,5 +330,5 @@ a.card-inner:hover { color: var(--text); }
   .contact-row { flex-direction: column; gap: 2px; padding: 16px 20px; }
   .contact-kind { flex-basis: auto; }
   .motto { padding: 22px 24px; }
-  .role-list { padding: 18px 20px; }
+  .role-list { padding: 15px 20px; }
 }
