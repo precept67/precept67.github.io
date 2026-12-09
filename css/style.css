@@ -481,3 +481,6 @@ a.contact-inner:hover { color: var(--text); }
 @media (max-width: 600px) {
   .timeline.panel::before { left: 10px; top: 13px; bottom: 13px; }
 }
+
+/* 단추·입력칸도 고딕체 */
+button, input, select, textarea { font-family: inherit; }
