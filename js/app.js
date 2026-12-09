@@ -386,12 +386,20 @@ function meter(n) {
 
 // 프로그램: 프로그램마다 사용 정도를 막대로
 // 수준 칸: 상·중·하, 1~5 숫자, 또는 0~100% 모두 받음
+// 앞 글자 = 큰 칸(상·중·하), 뒤 글자 = 그 안의 위치. 한 글자만 쓰면 가운데
 const USAGE_WORDS = [
-  { key: "상", pct: 95, label: "능숙하게 다룹니다" },
-  { key: "중상", pct: 80, label: "잘 다룹니다" },
+  { key: "상상", pct: 100, label: "아주 능숙하게 다룹니다" },
+  { key: "상중", pct: 90, label: "능숙하게 다룹니다" },
+  { key: "상하", pct: 80, label: "능숙한 편입니다" },
+  { key: "중상", pct: 70, label: "잘 다룹니다" },
+  { key: "중중", pct: 60, label: "필요한 일은 해냅니다" },
   { key: "중하", pct: 50, label: "자주 씁니다" },
-  { key: "중", pct: 65, label: "필요한 일은 해냅니다" },
-  { key: "하", pct: 35, label: "기본 기능을 씁니다" }
+  { key: "하상", pct: 40, label: "조금 다룹니다" },
+  { key: "하중", pct: 30, label: "기본 기능을 씁니다" },
+  { key: "하하", pct: 20, label: "써 본 적이 있습니다" },
+  { key: "상", pct: 90, label: "능숙하게 다룹니다" },
+  { key: "중", pct: 60, label: "필요한 일은 해냅니다" },
+  { key: "하", pct: 30, label: "기본 기능을 씁니다" }
 ];
 function usage(level) {
   const v = String(level || "").trim();
@@ -429,6 +437,8 @@ const LOGO_SITES = [
   [/파이널\s*컷|final\s*cut/i, LOGO_DIR + "finalcut.png"],
   [/엑스코드|xcode/i, LOGO_DIR + "xcode.png"],
   [/visual\s*studio\s*code|vs\s*code/i, LOGO_DIR + "vscode.png"],
+  [/visual\s*studio|비주얼\s*스튜디오|윈도우즈?\s*개발/i, "https://upload.wikimedia.org/wikipedia/commons/5/59/Visual_Studio_Icon_2019.svg"],
+  [/android\s*studio|안드로이드/i, LOGO_DIR + "android-studio.png"],
   [/마진\s*노트|marginnote/i, LOGO_DIR + "marginnote.png"],
   [/마인드\s*노드|mindnode/i, LOGO_DIR + "mindnode.png"],
   [/pdf\s*expert/i, LOGO_DIR + "pdfexpert.png"],
