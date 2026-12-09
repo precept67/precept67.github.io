@@ -5,7 +5,6 @@ const PAGES = [
   { file: "./",              key: "home",       name: "Home" },
   { file: "experience.html", key: "experience", name: "Experience", ko: "경험",     en: "EXPERIENCE", desc: "걸어온 길" },
   { file: "works.html",      key: "works",      name: "Works", ko: "한 일",    en: "WORKS",      desc: "해 온 일과 만든 것" },
-  { file: "lectures.html",   key: "lectures",   name: "Lectures", ko: "강의",     en: "LECTURES",   desc: "가르쳐 온 성경 공부와 세미나" },
   { file: "books.html",      key: "books",      name: "Books", ko: "저서",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
   { file: "education.html",  key: "education",  name: "Education", ko: "배움",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
   { file: "skills.html",     key: "skills",     name: "Skills", ko: "프로그램", en: "SKILLS",     desc: "쓰는 프로그램과 사용 정도" },
@@ -517,24 +516,63 @@ function skillRow(x, u) {
   return li;
 }
 
-// 강의: '분류' 칸으로 묶어(시트에 처음 나온 순서) 묶음마다 연표로
-function lectures(items) {
-  if (!items.length) return emptyNote();
-  const groups = new Map();
-  for (const x of items) {
-    const g = (x.group || "").trim() || "그 밖에";
-    if (!groups.has(g)) groups.set(g, []);
-    groups.get(g).push(x);
+// 한 일: 한일 탭 '분류' 칸으로 나누고(시트에 처음 나온 순서), 강의 탭 묶음은 접어서 붙임
+//  · 강의 묶음 이름에 '신우회'가 있으면 '설교' 갈래에, 나머지는 '강의' 갈래에 붙음
+function worksPage(works, lecs) {
+  const parts = new Map();
+  const part = name => { if (!parts.has(name)) parts.set(name, { cards: [], lecs: [] }); return parts.get(name); };
+  for (const x of works) part((x.group || "").trim() || "그 밖에").cards.push(x);
+  const names = [...parts.keys()];
+  const find = re => names.find(n => re.test(n));
+  for (const x of lecs) {
+    const target = (/신우회/.test(x.group || "") && find(/설교/)) || find(/강의/) || "성경 강의와 세미나";
+    part(target).lecs.push(x);
   }
-  const wrap = el("div", "skill-groups lecture-groups");
-  for (const [g, list] of groups) {
-    const sec = el("section", "skill-group");
-    const h = el("h2", "skill-group-head reveal");
-    h.append(el("span", "", g), el("span", "skill-group-count", list.length + "개"));
-    sec.append(h, timeline(list));
+  const ids = { "만든 것": "made", "설교와 집회": "preach", "성경 강의와 세미나": "teach" };
+  const wrap = el("div", "works-parts");
+  const nav = el("nav", "works-chips reveal");
+  nav.setAttribute("aria-label", "한 일 갈래");
+  wrap.append(nav);
+  let i = 0;
+  for (const [name, p] of parts) {
+    i++;
+    const id = ids[name] || "part-" + i;
+    const n = p.cards.length + p.lecs.length;
+    const a = el("a", "works-chip"); a.href = "#" + id;
+    a.append(el("span", "", name), el("span", "skill-group-count", n + ""));
+    nav.append(a);
+    const sec = el("section", "works-part"); sec.id = id;
+    const h = el("h2", "works-part-head reveal");
+    h.append(el("span", "", name), el("span", "skill-group-count", n + "개"));
+    sec.append(h);
+    const teach = /강의/.test(name);
+    if (teach && p.lecs.length) sec.append(folded(p.lecs));
+    if (p.cards.length) sec.append(cards(p.cards, 2));
+    if (!teach && p.lecs.length) sec.append(folded(p.lecs));
     wrap.append(sec);
   }
   return wrap;
+}
+// 강의 묶음을 접힌 상자로 (이름 · 기간 · 개수 · 표지 몇 장, 누르면 연표)
+function folded(items) {
+  const groups = new Map();
+  for (const x of items) { const g = x.group || "그 밖에"; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(x); }
+  const box = el("div", "works-folds");
+  for (const [g, list] of groups) {
+    const years = list.flatMap(x => (x.period.match(/\d{4}/g) || []).map(Number));
+    const now = list.some(x => /현재/.test(x.period));
+    const span = years.length ? Math.min(...years) + " ~ " + (now ? "현재" : Math.max(...years)) : "";
+    const d = el("details", "works-fold reveal");
+    const sm = el("summary");
+    sm.append(el("span", "works-fold-name", g), el("span", "works-fold-meta", span + " · " + list.length + "개"));
+    const covers = el("span", "works-fold-covers");
+    for (const x of list.filter(x => x.image).slice(0, 5)) { const i = el("img"); i.src = imageUrl(x.image); i.alt = ""; i.loading = "lazy"; covers.append(i); }
+    sm.append(covers);
+    const inner = el("div", "lecture-groups"); inner.append(timeline(list));
+    d.append(sm, inner);
+    box.append(d);
+  }
+  return box;
 }
 
 // 프로그램: '분류' 칸으로 묶고(시트에 처음 나온 순서), 묶음 안에서는 많이 쓰는 순
@@ -683,7 +721,7 @@ function renderHome(items, sample) {
   const menu = document.getElementById("menu-grid");
   menu.innerHTML = "";
   const counts = {};
-  items.forEach(x => { counts[x.kind] = (counts[x.kind] || 0) + 1; });
+  items.forEach(x => { const k = x.kind === "lectures" ? "works" : x.kind; counts[k] = (counts[k] || 0) + 1; }); // 강의는 한 일에 셈
   PAGES.filter(p => p.key !== "home").forEach((p, i) => {
     const a = el("a", "menu-card reveal");
     a.href = p.file;
@@ -761,6 +799,18 @@ async function render() {
     return;
   }
 
+  if (page === "works") {
+    withProfile(["intro", "works", "lectures"], (items, sample) => {
+      setLead(items);
+      body.innerHTML = "";
+      if (sample) body.append(sampleBanner());
+      const works = items.filter(x => x.kind === "works" && !/lectures\.html/.test(x.link || ""));
+      const lecs = items.filter(x => x.kind === "lectures");
+      body.append(worksPage(works, lecs));
+      afterDraw();
+    });
+    return;
+  }
   withProfile(page in TABS ? ["intro", page] : ["intro"], (items, sample) => {
     setLead(items);
     body.innerHTML = "";
@@ -768,7 +818,6 @@ async function render() {
     const mine = items.filter(x => x.kind === page);
     if (page === "experience" || page === "education") body.append(timeline(mine));
     else if (page === "skills") body.append(skills(mine));
-    else if (page === "lectures") body.append(lectures(mine));
     else if (page === "contact") body.append(contactList(mine));
     else if (page === "books") body.append(books(mine));
     else if (page === "hobbies") body.append(cards(mine, 3));

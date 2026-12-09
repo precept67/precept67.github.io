@@ -45,20 +45,16 @@
 #menu.section { border-top: 0; padding-top: 0; } /* 좌우명 아래 선과 박스 사이 15px (소개 칸 아래 여백만) */
 
 /* 메뉴 박스마다 아주 연한 파스텔 색 */
-.design-b .menu-card:nth-child(9n+1) { background: #fdf0ee; } /* 연분홍 */
-.design-b .menu-card:nth-child(9n+2) { background: #fdf4e7; } /* 연살구 */
-.design-b .menu-card:nth-child(9n+3) { background: #f6efe6; } /* 연갈색 */
-.design-b .menu-card:nth-child(9n+4) { background: #fbf8e6; } /* 연노랑 */
-.design-b .menu-card:nth-child(9n+5) { background: #eef7ec; } /* 연연두 */
-.design-b .menu-card:nth-child(9n+6) { background: #eaf6f4; } /* 연민트 */
-.design-b .menu-card:nth-child(9n+7) { background: #ebf3fb; } /* 연하늘 */
-.design-b .menu-card:nth-child(9n+8) { background: #f0eefb; } /* 연보라 */
-.design-b .menu-card:nth-child(9n+9) { background: #f8eef6; } /* 연자주 */
+.design-b .menu-card:nth-child(8n+1) { background: #fdf0ee; } /* 연분홍 */
+.design-b .menu-card:nth-child(8n+2) { background: #fdf4e7; } /* 연살구 */
+.design-b .menu-card:nth-child(8n+3) { background: #fbf8e6; } /* 연노랑 */
+.design-b .menu-card:nth-child(8n+4) { background: #eef7ec; } /* 연연두 */
+.design-b .menu-card:nth-child(8n+5) { background: #eaf6f4; } /* 연민트 */
+.design-b .menu-card:nth-child(8n+6) { background: #ebf3fb; } /* 연하늘 */
+.design-b .menu-card:nth-child(8n+7) { background: #f0eefb; } /* 연보라 */
+.design-b .menu-card:nth-child(8n+8) { background: #f8eef6; } /* 연자주 */
 
 /* 좌우명 따옴표 위아래 간격 50% 줄임 (여는 따옴표 29→15px, 닫는 따옴표 위 12→6px · 아래 28→14px) */
 .design-b .motto { padding-top: 0; padding-bottom: 1px; }
 .design-b .motto::before { height: 14px; margin-bottom: 14px; }
 .design-b .motto::after { margin-top: 6px; }
-
-/* 메뉴가 9개: 컴퓨터 화면에서 3칸씩 세 줄 */
-@media (min-width: 601px) { .design-b .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

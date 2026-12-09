@@ -4,7 +4,6 @@
 /* 페이지마다 색 (홈 메뉴 박스와 같은 순서) */
 body[data-page="experience"] { --tone: #c97b6e; }
 body[data-page="works"]      { --tone: #c08a43; }
-body[data-page="lectures"]   { --tone: #a07650; }
 body[data-page="books"]      { --tone: #a8973a; }
 body[data-page="education"]  { --tone: #6f9e66; }
 body[data-page="skills"]     { --tone: #4f9b8f; }
@@ -205,3 +204,21 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 @media (min-width: 601px) {
   .lecture-groups .tl-item.has-image .tl-body:has(.tl-about) { grid-template-columns: max-content minmax(0, 1fr) 66px; }
 }
+/* 한 일: 갈래 단추 · 갈래 제목 · 접힌 강의 묶음 */
+.works-part-head { display: flex; align-items: baseline; gap: 10px; margin: 40px 0 12px; font-size: 1.25rem; }
+.works-chips { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; background: var(--bg); }
+.works-chip { display: inline-flex; gap: 8px; align-items: baseline; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: inherit; text-decoration: none; font-weight: 600; }
+.works-chip:hover { border-color: var(--tone); }
+.works-part { scroll-margin-top: 130px; }
+.works-folds { display: grid; gap: 10px; margin-bottom: 16px; }
+.works-fold { border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.works-fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 16px; padding: 16px 20px; }
+.works-fold summary::-webkit-details-marker { display: none; }
+.works-fold-name { font-weight: 700; font-size: 1.05rem; }
+.works-fold-name::after { content: " ▸"; color: var(--muted); }
+.works-fold[open] .works-fold-name::after { content: " ▾"; }
+.works-fold-meta { grid-column: 1; color: var(--muted); font-size: .85rem; margin-top: 4px; }
+.works-fold-covers { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 4px; align-items: center; }
+.works-fold-covers img { width: 30px; height: 40px; object-fit: contain; background: #fff; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
+.works-fold .timeline.panel { margin: 0 12px 12px; box-shadow: none; }
+.look-b .works-parts .works-part-head { font-size: 1.5rem; padding-top: 24px; border-top: 2px solid var(--tone); color: var(--ink, inherit); }
