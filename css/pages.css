@@ -244,3 +244,5 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 .book-info .card-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .book-info .card-text p { margin: 0; display: inline; }
 .book-info .card-more { margin-top: auto; padding-top: 12px; }
+/* 저서 책소개: 줄 사이 여백 40% 줄임 (1.75 → 1.45) */
+.book-info .card-text { line-height: 1.45; }
