@@ -254,7 +254,7 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 .works-chip { padding: 6.35px 15px; font-size: .95rem; line-height: 1.75; }
 /* 한 일 갈래 제목 선: 위 여백 5px(단추·앞 내용 끝에서 선까지), 아래 여백 8px(선에서 제목까지) */
 .works-chips { padding-bottom: 0; }
-.look-b .works-parts .works-part-head { margin-top: 5px; padding-top: 6px; }
+.look-b .works-parts .works-part-head { margin-top: 8px; padding-top: 6px; }
 .works-part > :last-child { margin-bottom: 0; }
 /* 한 일 갈래 제목: 위(선→제목) 10px, 아래(제목→상자) 5px */
 .look-b .works-parts .works-part-head { padding-top: 8px; margin-bottom: 5px; }
