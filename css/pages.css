@@ -260,3 +260,8 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 .look-b .works-parts .works-part-head { padding-top: 8px; margin-bottom: 5px; }
 .works-part-head + * { margin-top: 0; }
 .look-b .works-part-head + .lecture-groups > .timeline.panel { margin-top: 0; }
+/* 취미 상자: 제목을 맨 위로, 기간은 제목 줄 오른쪽 끝 */
+body[data-page="hobbies"] .card-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; align-content: start; }
+body[data-page="hobbies"] .card-inner > * { grid-column: 1 / -1; }
+body[data-page="hobbies"] .card-inner > .card-title { grid-column: 1; grid-row: 1; }
+body[data-page="hobbies"] .card-inner > .card-meta { grid-column: 2; grid-row: 1; margin: 0; white-space: nowrap; text-align: right; }
