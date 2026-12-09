@@ -189,3 +189,8 @@ body[data-page="contact"]    { --tone: #b06c9f; }
   .tl-body:has(.tl-about) { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 16px; align-items: start; }
   .tl-body:has(.tl-about) .tl-about { margin-top: 4px; }
 }
+/* 소개 글은 이름(제목) 끝에서 20px 떨어진 곳에서 시작 */
+@media (min-width: 601px) {
+  .tl-body:has(.tl-about) { grid-template-columns: max-content minmax(0, 1fr); column-gap: 20px; }
+  .tl-body:has(.tl-about) .tl-about { margin-top: 0; padding-top: 3px; }
+}
