@@ -18,11 +18,11 @@
   border-top: 0; border-bottom: 0; /* 좌우명 위아래 선 없앰 */
 }
 .design-b .motto::before {
-  content: "\201C"; display: block; text-align: center; font-family: var(--serif);
+  content: "\201C"; display: block; text-align: center; font-family: "Noto Serif KR", serif;
   font-size: 3.4rem; line-height: .7; color: var(--gold); margin-bottom: 4px;
 }
 .design-b .motto::after {
-  content: "\201D"; display: block; text-align: center; font-family: var(--serif);
+  content: "\201D"; display: block; text-align: center; font-family: "Noto Serif KR", serif;
   font-size: 3.4rem; line-height: .7; height: .35em; color: var(--gold); margin-top: 12px;
 }
 .design-b .motto-lines p { font-size: 1.45rem; }
