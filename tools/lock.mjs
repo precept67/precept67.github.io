@@ -43,7 +43,7 @@ writeFileSync(`${dir}/data.js`, `window.LOCKED=${JSON.stringify({ salt: b64(salt
 
 // 페이지: 원래 페이지(pages/)를 본떠 비밀 폴더에 만듦 — 경로는 한 단계 위, 시트 주소(config.js)는 넣지 않음
 for (const f of ["index", "experience", "works", "books", "skills", "hobbies", "contact"]) {
-  let h = readFileSync(`pages/${f}.html`, "utf8");
+  let h = readFileSync(`pages/${f}.tpl`, "utf8");
   h = h.replace(/(href|src)="(css|js|img)\//g, '$1="../$2/')
        .replace(/\s*<script src="\.\.\/js\/(config|sample)\.js[^"]*"><\/script>/g, "")
        .replace(/(\s*)<script src="\.\.\/js\/app\.js/, `$1<script src="data.js?v=${ver}"></script>$1<script src="../js/app.js`)
