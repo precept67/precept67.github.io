@@ -246,3 +246,7 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 .book-info .card-more { margin-top: auto; padding-top: 12px; }
 /* 저서 책소개: 줄 사이 여백 40% 줄임 (1.75 → 1.45) */
 .book-info .card-text { line-height: 1.45; }
+/* 상자 배경: 제목 상자 그라데이션의 가장 연한 색보다 10% 연하게(페이지 색 3.6%) */
+.look-b .panel, .look-b .card, .look-b .book, .look-b .contact-card, .look-b .skill-col, .look-b .post-card, .look-b .works-fold, .look-b .skill-row {
+  background: color-mix(in srgb, var(--tone) 3.6%, var(--surface));
+}
