@@ -3,3 +3,4 @@
 *.png
 시안/
 !img/logos/*.png
+.lock/

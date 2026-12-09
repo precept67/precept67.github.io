@@ -18,6 +18,10 @@ const LEVELS = [
 ];
 
 const page = document.body.dataset.page || "home";
+// 잠긴 홈피(비밀 주소 + 비밀번호): 비밀 주소 폴더 안의 페이지는 window.LOCKED(암호로 잠근 시트 내용)를 가짐
+const LOCK = window.LOCKED || null;
+const ASSET = LOCK ? "../" : ""; // 그림은 한 단계 위(원래 자리)의 img 폴더에 있음
+let LOCK_TABS = null;            // 비밀번호로 푼 시트 내용
 // 첫 화면 소개 영역 디자인(css/design.css)
 document.body.classList.add("design-b");
 // 하위 페이지 디자인(css/pages.css): 파스텔 갤러리
@@ -30,7 +34,7 @@ function buildChrome() {
   header.className = "site-header";
   header.innerHTML = `
     <div class="wrap">
-      <a class="logo" href="./"><span class="logo-mark"><img src="img/avatar.webp?v=2" alt="" width="160" height="160"></span>김상현</a>
+      <a class="logo" href="./"><span class="logo-mark"><img src="${ASSET}img/avatar.webp?v=2" alt="" width="160" height="160"></span>김상현</a>
       <div class="nav-scroller">
         <button class="nav-arrow prev" type="button" aria-label="메뉴 왼쪽으로" tabindex="-1">‹</button>
         <nav aria-label="페이지">
@@ -139,10 +143,17 @@ const INTRO_KINDS = { 소개: "intro", 직함: "role", 좌우명: "motto" };
 
 // 탭 하나 읽기: 첫 줄 머리글(제목·기간·내용·수준·링크, 소개 탭은 구분도)로 칸을 찾음
 async function loadTab(key) {
+  if (LOCK) {
+    const rows = parseCsv(LOCK_TABS[key] || "");
+    return tabRows(key, rows);
+  }
   const c = window.SITE_CONFIG || {};
   const gid = c.tabs && c.tabs[TABS[key]];
   if (!c.sheetPubUrl || gid == null) throw new Error("no tab " + key);
   const rows = await fetchCsvWithHead(`${c.sheetPubUrl}?gid=${gid}&single=true&output=csv`);
+  return tabRows(key, rows);
+}
+function tabRows(key, rows) {
   const head = (rows[0] || []).map(h => h.trim());
   return rows.slice(1).map(r => {
     const get = name => { const i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); };
@@ -222,7 +233,7 @@ function imageUrl(s) {
   const m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]{20,})/);
   if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`;
   if (/^https?:\/\//i.test(s)) return s;
-  if (/^[^\s/\\:]+(\/[^\s/\\:]+)*\.(jpe?g|png|webp|gif|avif|svg)$/i.test(s)) return "img/" + s.replace(/^img\//i, "");
+  if (/^[^\s/\\:]+(\/[^\s/\\:]+)*\.(jpe?g|png|webp|gif|avif|svg)$/i.test(s)) return ASSET + "img/" + s.replace(/^img\//i, "");
   return "";
 }
 // 그림 한 장 (못 불러오면 자리를 비움)
@@ -415,7 +426,7 @@ function usage(level) {
 
 // 프로그램 로고: 이미지 칸 → 프로그램 아이콘(img/logos) → 링크 주소의 사이트 아이콘 → 첫 글자
 // 회사 로고가 아니라 프로그램마다 자기 아이콘을 씀
-const LOGO_DIR = "img/logos/";
+const LOGO_DIR = ASSET + "img/logos/";
 const LOGO_SITES = [
   [/로고스|logos/i, LOGO_DIR + "logos.png"],
   [/옵시디언|obsidian/i, LOGO_DIR + "obsidian.png"],
@@ -753,7 +764,7 @@ function buildHero() {
           <p class="lead reveal">&nbsp;</p>
         </div>
       </div>
-      <img class="hero-photo reveal" src="img/profile.webp" alt="김상현 얼굴 그림" width="1036" height="840">
+      <img class="hero-photo reveal" src="${ASSET}img/profile.webp" alt="김상현 얼굴 그림" width="1036" height="840">
     </div>`;
   main.prepend(sec);
 }
@@ -772,7 +783,53 @@ function startNameAnim() {
   setTimeout(go, 800);
 }
 
+/* ---------- 잠금 풀기 ----------
+   비밀번호 → (PBKDF2) 열쇠 → (AES-GCM) 시트 내용. 맞으면 열쇠를 이 기기에 기억해 다음엔 묻지 않음 */
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const KEY_SLOT = "hp-key:" + location.pathname.split("/").slice(0, -1).join("/");
+async function openWith(rawKey) {
+  const key = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(LOCK.iv) }, key, b64(LOCK.data));
+  LOCK_TABS = JSON.parse(new TextDecoder().decode(plain));
+}
+async function keyFrom(password) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64(LOCK.salt), iterations: LOCK.iter }, base, 256));
+}
+async function unlock() {
+  const saved = localStorage.getItem(KEY_SLOT);
+  if (saved) { try { await openWith(b64(saved)); document.body.classList.add("opened"); return; } catch (e) { localStorage.removeItem(KEY_SLOT); } }
+  const box = el("section", "gate");
+  box.innerHTML = `
+    <form class="gate-card" autocomplete="off">
+      <div class="gate-icon" aria-hidden="true">🔒</div>
+      <h1 class="gate-title">김상현</h1>
+      <p class="gate-msg">초대받은 분만 볼 수 있는 페이지입니다.<br>함께 받으신 비밀번호를 넣어 주세요.</p>
+      <input class="gate-input" type="password" inputmode="text" placeholder="비밀번호" aria-label="비밀번호" required>
+      <button class="gate-btn" type="submit">열기</button>
+      <p class="gate-err" role="alert"></p>
+    </form>`;
+  main.append(box);
+  const form = box.querySelector("form"), input = box.querySelector("input"), err = box.querySelector(".gate-err"), btn = box.querySelector("button");
+  input.focus();
+  await new Promise(done => form.addEventListener("submit", async e => {
+    e.preventDefault();
+    err.textContent = ""; btn.disabled = true; btn.textContent = "여는 중…";
+    try {
+      const raw = await keyFrom(input.value);
+      await openWith(raw);
+      localStorage.setItem(KEY_SLOT, btoa(String.fromCharCode(...raw)));
+      box.remove(); document.body.classList.add("opened");
+      done();
+    } catch (x) {
+      err.textContent = "비밀번호가 맞지 않습니다.";
+      btn.disabled = false; btn.textContent = "열기"; input.select();
+    }
+  }));
+}
+
 async function render() {
+  if (LOCK) await unlock();
   buildChrome();
   buildHero();
   startNameAnim();
