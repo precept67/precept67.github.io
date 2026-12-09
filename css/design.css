@@ -58,3 +58,5 @@
 .design-b .motto { padding-top: 0; padding-bottom: 1px; }
 .design-b .motto::before { height: 14px; margin-bottom: 14px; }
 .design-b .motto::after { margin-top: 6px; }
+/* 메뉴가 6개: 컴퓨터 화면에서 3칸씩 두 줄 */
+@media (min-width: 601px) { .design-b .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
