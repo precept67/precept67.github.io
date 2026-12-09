@@ -79,7 +79,7 @@ a { color: var(--accent); text-decoration: none; }
 .nav-scroller.can-left.can-right nav { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
 .site-header nav::-webkit-scrollbar { display: none; }
 .site-header nav a {
-  padding: 6px 10px; border-radius: 999px;
+  padding: 4.8px 10px; line-height: 1.4; border-radius: 999px;   /* 선택 표시 높이 38px → 30px (20% 줄임) */
   color: var(--muted); font-size: .93rem; font-weight: 500;
   white-space: nowrap;
   transition: background .2s, color .2s;
@@ -340,7 +340,7 @@ a.card-inner:hover { color: var(--text); }
   .site-header .logo { display: none; } /* 폰: 이름 숨기고 메뉴만 */
   .site-header .wrap { height: 45px; justify-content: center; } /* 56px에서 20% 줄임 */
   .nav-scroller { flex: 0 1 auto; max-width: 100%; }
-  .site-header nav a { padding: 5px 8px; font-size: .9rem; }
+  .site-header nav a { padding: 4px 8px; font-size: .9rem; }   /* 휴대폰 35px → 28px */
   .hero { padding: 22px 0 9px; } /* 36px에서 40% 줄임 */
   .hero .eyebrow { font-size: .9rem; letter-spacing: .35em; margin-bottom: 6px; }
   .section { padding: 64px 0; }
