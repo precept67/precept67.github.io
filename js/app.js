@@ -8,7 +8,6 @@ const PAGES = [
   { file: "books.html",      key: "books",      name: "Books", ko: "저서",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
   { file: "skills.html",     key: "skills",     name: "Skills", ko: "프로그램", en: "SKILLS",     desc: "쓰는 프로그램과 사용 정도" },
   { file: "hobbies.html",    key: "hobbies",    name: "Hobbies", ko: "취미",     en: "HOBBIES",    desc: "좋아하는 것들" },
-  { file: "posts.html",      key: "posts",      name: "Writing", ko: "글",       en: "WRITING",    desc: "새 글과 소식" },
   { file: "contact.html",    key: "contact",    name: "Contact", ko: "연락",     en: "CONTACT",    desc: "연락하는 방법" }
 ];
 
