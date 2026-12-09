@@ -171,3 +171,11 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 @media (max-width: 600px) {
   .look-b .timeline.panel::before { left: 20px; }
 }
+
+/* ===== 연표(경험·배움): 기간을 한 줄로, 선·원은 오른쪽, 내용은 선 가까이 ===== */
+@media (min-width: 601px) {
+  .look-b .tl-item { grid-template-columns: 168px 1fr; column-gap: 20px; }
+  .look-b .tl-period { white-space: nowrap; }
+  .look-b .tl-item::before { left: 163px; }
+  .look-b .timeline.panel::before { left: 183px; }
+}
