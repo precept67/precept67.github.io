@@ -15,7 +15,7 @@
 .design-b .intro-text p { color: color-mix(in srgb, var(--text) 86%, var(--bg)); }
 .design-b .motto {
   background: none; box-shadow: none; border: 0; border-radius: 0; padding: 15px 0;
-  border-top: 1px solid var(--text); border-bottom: 1px solid var(--text);
+  border-top: 0; border-bottom: 0; /* 좌우명 위아래 선 없앰 */
 }
 .design-b .motto::before {
   content: "\201C"; display: block; text-align: center; font-family: var(--serif);
