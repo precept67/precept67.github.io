@@ -71,6 +71,8 @@
 - 원래 주소(`index.html`)에는 "초대받은 분만 볼 수 있습니다" 안내만 있고, 예전 페이지 주소는 그리로 돌아갑니다.
 - 실제 홈피는 비밀 주소 폴더(이름은 `.lock/dir`)에 있습니다. 시트 내용은 비밀번호(`.lock/password`)로 잠가 그 폴더의 `data.js`에 넣습니다.
 - 페이지 본(本)은 `pages/*.tpl`에 있습니다(웹페이지로 열리지 않게 확장자를 .tpl로 둠). 페이지 모양을 바꿀 때는 `pages/`를 고칩니다.
-- 시트를 고친 뒤에는 `node tools/lock.mjs`로 다시 잠그고 올려야 반영됩니다. (`.lock/csv/<탭>.csv`가 있으면 그것을 씀)
-- 비밀번호나 비밀 주소를 바꾸려면 `.lock/password`·`.lock/dir`를 고치고 다시 잠급니다. 예전 폴더는 지웁니다.
+- **자동 반영:** 깃허브 자동 작업(`.github/workflows/lock.yml`, '홈피 자동 반영')이 1시간마다(매시 7분) 시트를 읽어 잠그고, 바뀐 게 있을 때만 올립니다. 바로 반영하려면 깃허브 Actions 탭에서 'Run workflow'를 누릅니다.
+- 시트는 '웹에 게시'를 꺼 두고, 앱스 스크립트 '홈피 시트 연결'(웹 앱, 시트 보기 권한만)이 비밀 열쇠를 아는 곳에만 내용을 내줍니다. 코드 사본은 `tools/sheet-link.gs`.
+- 필요한 값 4개(`LOCK_DIR`·`LOCK_PASSWORD`·`SHEET_URL`·`SHEET_KEY`)는 깃허브 비밀 보관함(Settings → Secrets → Actions)과 `.lock/`(dir·password·sheet-url·sheet-key)에 함께 있습니다. 내 컴퓨터에서도 `node tools/lock.mjs`로 똑같이 잠글 수 있습니다.
+- 비밀번호나 비밀 주소를 바꾸려면 두 곳을 모두 고치고 다시 잠급니다. 예전 폴더는 지웁니다.
 - `.lock` 폴더는 깃허브에 올라가지 않습니다.

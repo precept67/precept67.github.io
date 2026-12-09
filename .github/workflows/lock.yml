@@ -1,0 +1,35 @@
+# 시트 → 잠긴 홈피 자동 반영
+# 1시간마다(그리고 손으로 누를 때) 시트 내용을 받아 비밀번호로 잠그고, 바뀐 게 있을 때만 올림
+name: 홈피 자동 반영
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lock
+  cancel-in-progress: false
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 시트 받아 잠그기
+        env:
+          LOCK_DIR: ${{ secrets.LOCK_DIR }}
+          LOCK_PASSWORD: ${{ secrets.LOCK_PASSWORD }}
+          SHEET_URL: ${{ secrets.SHEET_URL }}
+          SHEET_KEY: ${{ secrets.SHEET_KEY }}
+        run: node tools/lock.mjs
+      - name: 바뀐 게 있으면 올리기
+        run: |
+          if git diff --quiet; then echo "바뀐 내용 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "시트 내용 자동 반영"
+          git push
