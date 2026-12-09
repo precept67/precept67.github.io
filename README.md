@@ -10,7 +10,7 @@
 | experience.html | 경험 |
 | works.html | 한 일: 갈래 단추(만든 것 · 설교와 집회 · 성경 강의와 세미나), 강의 묶음은 접힌 상자 |
 | lectures.html | 예전 주소. 한 일의 강의 갈래로 바로 넘어감 |
-| books.html | 저서 |
+| books.html | 저서: 한 줄에 한 권, 표지는 자르지 않고 통째로 |
 | education.html | 예전 주소(배움 메뉴는 없앰). 홈으로 넘어감 |
 | skills.html | 기능별 묶음, 프로그램마다 로고 · 사용 정도 막대 |
 | hobbies.html | 취미 |
