@@ -5,6 +5,7 @@ const PAGES = [
   { file: "./",              key: "home",       name: "Home" },
   { file: "experience.html", key: "experience", name: "Experience", ko: "경험",     en: "EXPERIENCE", desc: "걸어온 길" },
   { file: "works.html",      key: "works",      name: "Works", ko: "한 일",    en: "WORKS",      desc: "해 온 일과 만든 것" },
+  { file: "lectures.html",   key: "lectures",   name: "Lectures", ko: "강의",     en: "LECTURES",   desc: "가르쳐 온 성경 공부와 세미나" },
   { file: "books.html",      key: "books",      name: "Books", ko: "저서",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
   { file: "education.html",  key: "education",  name: "Education", ko: "배움",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
   { file: "skills.html",     key: "skills",     name: "Skills", ko: "프로그램", en: "SKILLS",     desc: "쓰는 프로그램과 사용 정도" },
@@ -136,7 +137,7 @@ async function fetchCsvWithHead(url) {
 }
 
 // 메뉴별 시트 탭 (탭 이름은 config.js의 tabs와 같아야 함)
-const TABS = { intro: "소개", experience: "경험", works: "한일", books: "저서", education: "배움", skills: "프로그램", hobbies: "취미", contact: "연락처" };
+const TABS = { intro: "소개", experience: "경험", works: "한일", lectures: "강의", books: "저서", education: "배움", skills: "프로그램", hobbies: "취미", contact: "연락처" };
 const INTRO_KINDS = { 소개: "intro", 직함: "role", 좌우명: "motto" };
 
 // 탭 하나 읽기: 첫 줄 머리글(제목·기간·내용·수준·링크, 소개 탭은 구분도)로 칸을 찾음
@@ -516,6 +517,26 @@ function skillRow(x, u) {
   return li;
 }
 
+// 강의: '분류' 칸으로 묶어(시트에 처음 나온 순서) 묶음마다 연표로
+function lectures(items) {
+  if (!items.length) return emptyNote();
+  const groups = new Map();
+  for (const x of items) {
+    const g = (x.group || "").trim() || "그 밖에";
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(x);
+  }
+  const wrap = el("div", "skill-groups lecture-groups");
+  for (const [g, list] of groups) {
+    const sec = el("section", "skill-group");
+    const h = el("h2", "skill-group-head reveal");
+    h.append(el("span", "", g), el("span", "skill-group-count", list.length + "개"));
+    sec.append(h, timeline(list));
+    wrap.append(sec);
+  }
+  return wrap;
+}
+
 // 프로그램: '분류' 칸으로 묶고(시트에 처음 나온 순서), 묶음 안에서는 많이 쓰는 순
 function skills(items) {
   if (!items.length) return emptyNote();
@@ -747,6 +768,7 @@ async function render() {
     const mine = items.filter(x => x.kind === page);
     if (page === "experience" || page === "education") body.append(timeline(mine));
     else if (page === "skills") body.append(skills(mine));
+    else if (page === "lectures") body.append(lectures(mine));
     else if (page === "contact") body.append(contactList(mine));
     else if (page === "books") body.append(books(mine));
     else if (page === "hobbies") body.append(cards(mine, 3));

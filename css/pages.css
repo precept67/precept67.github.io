@@ -4,6 +4,7 @@
 /* 페이지마다 색 (홈 메뉴 박스와 같은 순서) */
 body[data-page="experience"] { --tone: #c97b6e; }
 body[data-page="works"]      { --tone: #c08a43; }
+body[data-page="lectures"]   { --tone: #a07650; }
 body[data-page="books"]      { --tone: #a8973a; }
 body[data-page="education"]  { --tone: #6f9e66; }
 body[data-page="skills"]     { --tone: #4f9b8f; }
@@ -194,3 +195,6 @@ body[data-page="contact"]    { --tone: #b06c9f; }
   .tl-body:has(.tl-about) { grid-template-columns: max-content minmax(0, 1fr); column-gap: 20px; }
   .tl-body:has(.tl-about) .tl-about { margin-top: 0; padding-top: 3px; }
 }
+
+/* 강의: 묶음마다 연표 */
+.look-b .lecture-groups .timeline.panel { margin-top: 8px; }
