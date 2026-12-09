@@ -6,7 +6,6 @@ const PAGES = [
   { file: "experience.html", key: "experience", name: "Experience", ko: "경험",     en: "EXPERIENCE", desc: "걸어온 길" },
   { file: "works.html",      key: "works",      name: "Works", ko: "한 일",    en: "WORKS",      desc: "해 온 일과 만든 것" },
   { file: "books.html",      key: "books",      name: "Books", ko: "저서",     en: "BOOKS",      desc: "쓴 책과 쓰고 있는 책" },
-  { file: "education.html",  key: "education",  name: "Education", ko: "배움",     en: "EDUCATION",  desc: "학력 · 자격 · 수료" },
   { file: "skills.html",     key: "skills",     name: "Skills", ko: "프로그램", en: "SKILLS",     desc: "쓰는 프로그램과 사용 정도" },
   { file: "hobbies.html",    key: "hobbies",    name: "Hobbies", ko: "취미",     en: "HOBBIES",    desc: "좋아하는 것들" },
   { file: "posts.html",      key: "posts",      name: "Writing", ko: "글",       en: "WRITING",    desc: "새 글과 소식" },
@@ -136,7 +135,7 @@ async function fetchCsvWithHead(url) {
 }
 
 // 메뉴별 시트 탭 (탭 이름은 config.js의 tabs와 같아야 함)
-const TABS = { intro: "소개", experience: "경험", works: "한일", lectures: "강의", books: "저서", education: "배움", skills: "프로그램", hobbies: "취미", contact: "연락처" };
+const TABS = { intro: "소개", experience: "경험", works: "한일", lectures: "강의", books: "저서", skills: "프로그램", hobbies: "취미", contact: "연락처" };
 const INTRO_KINDS = { 소개: "intro", 직함: "role", 좌우명: "motto" };
 
 // 탭 하나 읽기: 첫 줄 머리글(제목·기간·내용·수준·링크, 소개 탭은 구분도)로 칸을 찾음
