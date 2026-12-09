@@ -198,3 +198,10 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 
 /* 강의: 묶음마다 연표 */
 .look-b .lecture-groups .timeline.panel { margin-top: 8px; }
+/* 강의: 교재 표지는 세로로, 잘리지 않게 */
+.lecture-groups .tl-image { width: 66px; height: 88px; border-radius: 6px; background: #fff; }
+.lecture-groups .tl-image img { object-fit: contain; }
+.lecture-groups .tl-item.has-image .tl-body { grid-template-columns: 1fr 66px; }
+@media (min-width: 601px) {
+  .lecture-groups .tl-item.has-image .tl-body:has(.tl-about) { grid-template-columns: max-content minmax(0, 1fr) 66px; }
+}
