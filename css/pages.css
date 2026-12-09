@@ -148,3 +148,15 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 .skill-group-count { font-family: var(--sans, inherit); font-size: .78rem; font-weight: 600; color: var(--muted); }
 .skill-group .skill-board { margin-top: 8px; }
 .skill-groups .skill-group + .skill-group { margin-top: 0; } /* 묶음 사이도 8px */
+
+/* ===== 메뉴 페이지 박스 안쪽 여백: 10px (홈은 5px 그대로) ===== */
+.look-b .page-title, .look-b .card-inner, .look-b .pager-link,
+.look-b .book-inner, .look-b .contact-inner, .look-b .post-inner, .look-b .post-empty,
+.look-b .skill-row, .look-b .skill, .look-b .skill-col, .look-b .skill-col .skill { padding: 10px; }
+.look-b .timeline.panel { padding: 10px 10px 0; }
+.look-b .timeline.panel .tl-item:last-child { padding-bottom: 10px; }
+.look-b .timeline.panel::before { left: 160px; top: 18px; bottom: 18px; }
+.look-b .card-image { margin: -10px -10px 10px; }
+@media (max-width: 600px) {
+  .look-b .timeline.panel::before { left: 15px; top: 18px; bottom: 18px; }
+}
