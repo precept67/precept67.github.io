@@ -225,3 +225,13 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 /* 한 일 갈래 안: 카드 · 상자 사이를 모두 카드 간격(8px)과 같게 */
 .works-part .works-folds { gap: 8px; margin: 0; }
 .works-part .works-folds + .card-grid, .works-part .card-grid + .works-folds { margin-top: 8px; }
+/* 휴대폰: 갈래 단추는 한 줄(옆으로 밀기), 상자 표지는 작게 3장까지 */
+@media (max-width: 600px) {
+  .works-chips { top: 45px; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 8px 0; scrollbar-width: none; }
+  .works-chips::-webkit-scrollbar { display: none; }
+  .works-chip { flex: none; padding: 6px 12px; font-size: .9rem; }
+  .works-part { scroll-margin-top: 105px; }
+  .works-fold summary { padding: 14px 16px; column-gap: 10px; }
+  .works-fold-covers img { width: 22px; height: 30px; }
+  .works-fold-covers img:nth-child(n+4) { display: none; }
+}
