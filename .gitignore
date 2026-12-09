@@ -2,3 +2,4 @@
 김상현.png
 *.png
 시안/
+!img/logos/*.png

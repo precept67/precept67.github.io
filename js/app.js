@@ -402,40 +402,43 @@ function usage(level) {
   return { pct: null, label: v };
 }
 
-// 프로그램 로고: 이미지 칸 → 잘 알려진 프로그램 → 링크 주소의 사이트 아이콘 → 첫 글자
+// 프로그램 로고: 이미지 칸 → 프로그램 아이콘(img/logos) → 링크 주소의 사이트 아이콘 → 첫 글자
+// 회사 로고가 아니라 프로그램마다 자기 아이콘을 씀
+const LOGO_DIR = "img/logos/";
 const LOGO_SITES = [
-  [/마진\s*노트|marginnote/i, "marginnote.com"],
-  [/마인드\s*노드|mindnode/i, "mindnode.com"],
-  [/pdf\s*expert/i, "pdfexpert.com"],
-  [/프레지|prezi/i, "prezi.com"],
-  [/어피니티|affinity/i, "affinity.serif.com"],
-  [/파이널\s*컷|final\s*cut/i, "apple.com"],
-  [/엑스코드|xcode/i, "developer.apple.com"],
-  [/visual\s*studio\s*code|vs\s*code/i, "code.visualstudio.com"],
-  [/데본씽크|devonthink/i, "devontechnologies.com"],
-  [/로고스|logos/i, "logos.com"],
-  [/옵시디언|obsidian/i, "obsidian.md"],
-  [/구글\s*시트|google\s*sheets?/i, "https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png"],
-  [/구글\s*문서|google\s*docs?/i, "https://www.gstatic.com/images/branding/product/1x/docs_2020q4_48dp.png"],
+  [/로고스|logos/i, LOGO_DIR + "logos.png"],
+  [/옵시디언|obsidian/i, LOGO_DIR + "obsidian.png"],
+  [/노션|notion/i, LOGO_DIR + "notion.png"],
+  [/구글\s*시트|google\s*sheets?/i, LOGO_DIR + "google-sheets.png"],
+  [/구글\s*문서|google\s*docs?/i, LOGO_DIR + "google-docs.png"],
   [/구글\s*드라이브|google\s*drive/i, "https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"],
+  [/구글\s*어스|google\s*earth/i, LOGO_DIR + "google-earth.png"],
   [/깃허브|github/i, "github.com"],
-  [/인디자인|indesign/i, "adobe.com"],
-  [/포토샵|photoshop/i, "adobe.com"],
-  [/일러스트|illustrator/i, "adobe.com"],
-  [/아크로뱃|acrobat/i, "adobe.com"],
-  [/노션|notion/i, "notion.so"],
-  [/엑셀|excel/i, "microsoft.com"],
-  [/워드|word/i, "microsoft.com"],
-  [/파워포인트|powerpoint/i, "microsoft.com"],
-  [/한글|hwp|한컴/i, "hancom.com"],
-  [/키노트|keynote/i, "apple.com"],
+  [/인디자인|indesign/i, "https://upload.wikimedia.org/wikipedia/commons/4/48/Adobe_InDesign_CC_icon.svg"],
+  [/포토샵|photoshop/i, "https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg"],
+  [/일러스트|illustrator/i, "https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg"],
+  [/어피니티\s*퍼블리셔|affinity\s*publisher/i, LOGO_DIR + "affinity-publisher.png"],
+  [/어피니티\s*디자이너|affinity\s*designer/i, LOGO_DIR + "affinity-designer.png"],
+  [/어피니티\s*포토|affinity\s*photo/i, LOGO_DIR + "affinity-photo.png"],
+  [/파워포인트|powerpoint/i, LOGO_DIR + "powerpoint.png"],
+  [/엑셀|excel/i, LOGO_DIR + "excel.png"],
+  [/워드|\bword\b/i, LOGO_DIR + "word.png"],
+  [/키노트|keynote/i, LOGO_DIR + "keynote.png"],
+  [/파이널\s*컷|final\s*cut/i, LOGO_DIR + "finalcut.png"],
+  [/엑스코드|xcode/i, LOGO_DIR + "xcode.png"],
+  [/visual\s*studio\s*code|vs\s*code/i, LOGO_DIR + "vscode.png"],
+  [/마진\s*노트|marginnote/i, LOGO_DIR + "marginnote.png"],
+  [/마인드\s*노드|mindnode/i, LOGO_DIR + "mindnode.png"],
+  [/pdf\s*expert/i, LOGO_DIR + "pdfexpert.png"],
+  [/프레지|prezi/i, LOGO_DIR + "prezi.png"],
+  [/피그마|figma/i, LOGO_DIR + "figma.png"],
+  [/클로드|claude/i, LOGO_DIR + "claude.png"],
+  [/한글|hwp|한컴/i, LOGO_DIR + "hangul.png"],
+  [/데본씽크|devonthink/i, "devontechnologies.com"],
   [/캔바|canva/i, "canva.com"],
-  [/피그마|figma/i, "figma.com"],
   [/챗\s*gpt|chatgpt/i, "chatgpt.com"],
-  [/클로드|claude/i, "claude.ai"],
   [/어코던스|accordance/i, "accordancebible.com"],
-  [/바이블\s*웍스|bibleworks/i, "bibleworks.com"],
-  [/구글\s*어스|google\s*earth/i, "https://www.gstatic.com/images/branding/product/1x/earth_48dp.png"]
+  [/바이블\s*웍스|bibleworks/i, "bibleworks.com"]
 ];
 function logoSrc(x) {
   const own = imageUrl(x.image);
@@ -443,7 +446,7 @@ function logoSrc(x) {
   const hit = LOGO_SITES.find(([re]) => re.test(x.title));
   let host = hit ? hit[1] : "";
   if (!host && /^https?:\/\//.test(x.link || "")) { try { host = new URL(x.link).hostname; } catch (e) {} }
-  if (/^https:/.test(host)) return host;
+  if (/^(https:|img\/)/.test(host)) return host;
   return host ? "https://www.google.com/s2/favicons?domain=" + host + "&sz=128" : "";
 }
 function programLogo(x) {
