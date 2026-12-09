@@ -471,8 +471,8 @@ a.contact-inner:hover { color: var(--text); }
 .menu-grid { gap: 8px; }                                     /* 홈 메뉴 박스끼리 */
 
 /* ===== 박스 안쪽 글자 여백: 모두 5px ===== */
-.design-b .role-list li { padding: 5px; }                     /* 홈 역할 칩 */
-.menu-card { padding: 5px; }                                   /* 홈 메뉴 박스 */
+.design-b .role-list li { padding: 10px 15px; }                     /* 홈 역할 칩 */
+.menu-card { padding: 10px 15px; }                                   /* 홈 메뉴 박스 */
 .card-inner, .book-inner, .contact-inner, .post-inner, .post-empty,
 .skill, .skill-col, .skill-col .skill, .pager-link { padding: 5px; }
 .timeline.panel { padding: 5px 5px 0; }

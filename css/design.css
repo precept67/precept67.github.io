@@ -5,7 +5,7 @@
   padding: 0; background: none; border: 0; box-shadow: none;
 }
 .design-b .role-list li {
-  padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
   font-weight: 600; font-size: .95rem; box-shadow: 0 1px 2px rgba(42, 38, 34, .04);
 }
 .design-b .role-list li::before { display: none; }
