@@ -150,7 +150,7 @@ async function loadTab(key) {
     const get = name => { const i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); };
     return {
       kind: key === "intro" ? (INTRO_KINDS[get("구분")] || "") : key,
-      title: get("제목"), period: get("기간"), body: get("내용"), level: get("수준"), link: get("링크"), image: get("이미지")
+      title: get("제목"), period: get("기간"), body: get("내용"), level: get("수준"), link: get("링크"), image: get("이미지"), group: get("분류")
     };
   }).filter(x => x.kind && (x.title || x.body));
 }
@@ -437,8 +437,15 @@ const LOGO_SITES = [
   [/클로드|claude/i, LOGO_DIR + "claude.png"],
   [/한글|hwp|한컴/i, LOGO_DIR + "hangul.png"],
   [/데본씽크|devonthink/i, "devontechnologies.com"],
+  [/안티\s*그래비티|antigravity/i, LOGO_DIR + "antigravity.png"],
+  [/로고이스트|logoist/i, LOGO_DIR + "logoist.png"],
+  [/팝\s*클립|popclip/i, LOGO_DIR + "popclip.png"],
+  [/^\s*(페이지|페이지스|pages)\s*$/i, LOGO_DIR + "pages.png"],
+  [/넘버스|numbers/i, LOGO_DIR + "numbers.png"],
+  [/잉크\s*스케이프|inkscape/i, LOGO_DIR + "inkscape.png"],
+  [/제미나이|gemini/i, "gemini.google.com"],
+  [/[챗쳇]\s*(gpt|지피티)|chatgpt/i, "chatgpt.com"],
   [/캔바|canva/i, "canva.com"],
-  [/챗\s*gpt|chatgpt/i, "chatgpt.com"],
   [/어코던스|accordance/i, "accordancebible.com"],
   [/바이블\s*웍스|bibleworks/i, "bibleworks.com"]
 ];
@@ -464,42 +471,60 @@ function programLogo(x) {
   return box;
 }
 
+function skillRow(x, u) {
+  const li = el("li", "skill-row reveal");
+  li.append(programLogo(x));
+  const main = el("div", "skill-main");
+  const top = el("div", "skill-top");
+  const name = el("h3", "skill-name");
+  if (x.link) {
+    const a = el("a", "", x.title);
+    a.href = x.link; a.target = "_blank"; a.rel = "noopener";
+    name.append(a);
+  } else name.append(document.createTextNode(x.title));
+  top.append(name);
+  if (u.label) top.append(el("span", "skill-level", u.label));
+  main.append(top);
+  if (u.pct !== null) {
+    const bar = el("div", "usage-bar");
+    bar.setAttribute("role", "meter");
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
+    bar.setAttribute("aria-valuenow", String(Math.round(u.pct)));
+    bar.setAttribute("aria-label", x.title + " 사용 정도");
+    const fill = el("span", "usage-fill");
+    fill.style.width = u.pct + "%";
+    bar.append(fill);
+    main.append(bar);
+  }
+  if (x.body) main.append(paragraphs(x.body, "skill-text"));
+  li.append(main);
+  return li;
+}
+
+// 프로그램: '분류' 칸으로 묶고(시트에 처음 나온 순서), 묶음 안에서는 많이 쓰는 순
 function skills(items) {
   if (!items.length) return emptyNote();
-  const list = items.filter(x => x.title.trim()).map(x => ({ x, u: usage(x.level) }))
-    .sort((a, b) => (b.u.pct ?? -1) - (a.u.pct ?? -1));
-  const ul = el("ul", "skill-board");
-  for (const { x, u } of list) {
-    const li = el("li", "skill-row reveal");
-    li.append(programLogo(x));
-    const main = el("div", "skill-main");
-    const top = el("div", "skill-top");
-    const name = el("h3", "skill-name");
-    if (x.link) {
-      const a = el("a", "", x.title);
-      a.href = x.link; a.target = "_blank"; a.rel = "noopener";
-      name.append(a);
-    } else name.append(document.createTextNode(x.title));
-    top.append(name);
-    if (u.label) top.append(el("span", "skill-level", u.label));
-    main.append(top);
-    if (u.pct !== null) {
-      const bar = el("div", "usage-bar");
-      bar.setAttribute("role", "meter");
-      bar.setAttribute("aria-valuemin", "0");
-      bar.setAttribute("aria-valuemax", "100");
-      bar.setAttribute("aria-valuenow", String(Math.round(u.pct)));
-      bar.setAttribute("aria-label", x.title + " 사용 정도");
-      const fill = el("span", "usage-fill");
-      fill.style.width = u.pct + "%";
-      bar.append(fill);
-      main.append(bar);
-    }
-    if (x.body) main.append(paragraphs(x.body, "skill-text"));
-    li.append(main);
-    ul.append(li);
+  const groups = new Map();
+  for (const x of items.filter(x => x.title.trim())) {
+    const g = (x.group || "").trim() || "그 밖에";
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push({ x, u: usage(x.level) });
   }
-  return ul;
+  if (groups.has("그 밖에")) { const rest = groups.get("그 밖에"); groups.delete("그 밖에"); groups.set("그 밖에", rest); }
+  const wrap = el("div", "skill-groups");
+  for (const [g, list] of groups) {
+    list.sort((a, b) => (b.u.pct ?? -1) - (a.u.pct ?? -1));
+    const sec = el("section", "skill-group");
+    const h = el("h2", "skill-group-head reveal");
+    h.append(el("span", "", g), el("span", "skill-group-count", list.length + "개"));
+    sec.append(h);
+    const ul = el("ul", "skill-board");
+    for (const { x, u } of list) ul.append(skillRow(x, u));
+    sec.append(ul);
+    wrap.append(sec);
+  }
+  return wrap;
 }
 
 // 연락처 아이콘
