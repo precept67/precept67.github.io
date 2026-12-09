@@ -60,3 +60,7 @@
 .design-b .motto::after { margin-top: 6px; }
 /* 메뉴가 6개: 컴퓨터 화면에서 3칸씩 두 줄 */
 @media (min-width: 601px) { .design-b .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 좌우명 따옴표: 여는 따옴표 위(앞 글)·아래(한시) 5px, 닫는 따옴표 위(성경 구절) 5px — 따옴표 글자 모양 기준 */
+.design-b .motto { margin-top: 13px; }
+.design-b .motto::before { height: 11.2px; margin-bottom: 0; }
+.design-b .motto::after { margin-top: 12.4px; }
