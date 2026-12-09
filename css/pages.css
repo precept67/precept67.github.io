@@ -259,3 +259,4 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 /* 한 일 갈래 제목: 위(선→제목) 5px, 아래(제목→상자) 5px */
 .look-b .works-parts .works-part-head { padding-top: 3px; margin-bottom: 5px; }
 .works-part-head + * { margin-top: 0; }
+.works-part-head + .lecture-groups > :first-child { margin-top: 0; }
