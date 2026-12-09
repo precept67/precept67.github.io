@@ -147,3 +147,4 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 }
 .skill-group-count { font-family: var(--sans, inherit); font-size: .78rem; font-weight: 600; color: var(--muted); }
 .skill-group .skill-board { margin-top: 8px; }
+.skill-groups .skill-group + .skill-group { margin-top: 0; } /* 묶음 사이도 8px */
