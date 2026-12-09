@@ -8,7 +8,7 @@
   --accent-soft: #e6ecf3;
   --gold: #a8803f;
   --shadow: 0 1px 2px rgba(42, 38, 34, .04), 0 8px 24px rgba(42, 38, 34, .06);
-  --serif: "Noto Serif KR", serif;
+  --serif: var(--sans); /* 모든 글씨 고딕체 */
   --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
