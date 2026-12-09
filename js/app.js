@@ -118,15 +118,17 @@ function parseCsv(text) {
   return rows;
 }
 
+// 구글이 같은 주소의 사본을 몇 분씩 붙잡아 두므로, 주소 끝에 매번 다른 값을 붙여 새로 받음
+function fresh(url) { return url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(); }
 async function fetchCsv(url) {
-  const res = await fetch(url, { cache: "no-store" }); // 시트를 고치면 바로 보이도록 브라우저 사본을 쓰지 않음
+  const res = await fetch(fresh(url), { cache: "no-store" }); // 시트를 고치면 바로 보이도록 브라우저 사본을 쓰지 않음
   if (!res.ok) throw new Error(res.status);
   const text = await res.text();
   if (/^\s*</.test(text)) throw new Error("not csv"); // 게시되지 않은 탭이면 HTML이 옴
   return parseCsv(text).slice(1); // 첫 줄은 머리글
 }
 async function fetchCsvWithHead(url) {
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(fresh(url), { cache: "no-store" });
   if (!res.ok) throw new Error(res.status);
   const text = await res.text();
   if (/^\s*</.test(text)) throw new Error("not csv");
