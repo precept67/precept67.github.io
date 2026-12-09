@@ -237,6 +237,10 @@ body[data-page="contact"]    { --tone: #b06c9f; }
   .works-fold-covers img { width: 22px; height: 30px; }
   .works-fold-covers img:nth-child(n+4) { display: none; }
 }
-/* 저서: 책소개가 길어서 한 줄에 한 권씩, 표지는 조금 크게 */
-.look-b .book-list { grid-template-columns: 1fr; }
-@media (min-width: 601px) { .book-photo { flex-basis: 150px; } .look-b .book-inner { gap: 28px; } }
+/* 저서: 두 칸 작은 상자 · 작은 표지 · 책소개는 4줄까지 · '열어 보기'는 맨 아래 */
+@media (min-width: 601px) { .book-photo { flex-basis: 84px; } }
+.book-photo { flex-basis: 76px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.book-info { display: flex; flex-direction: column; flex: 1; }
+.book-info .card-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.book-info .card-text p { margin: 0; display: inline; }
+.book-info .card-more { margin-top: auto; padding-top: 12px; }
