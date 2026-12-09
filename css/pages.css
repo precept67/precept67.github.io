@@ -231,7 +231,7 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 @media (max-width: 600px) {
   .works-chips { top: 45px; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 8px 0; scrollbar-width: none; }
   .works-chips::-webkit-scrollbar { display: none; }
-  .works-chip { flex: none; padding: 6px 12px; font-size: .9rem; }
+  .works-chip { flex: none; }
   .works-part { scroll-margin-top: 105px; }
   .works-fold summary { padding: 14px 16px; column-gap: 10px; }
   .works-fold-covers img { width: 22px; height: 30px; }
@@ -250,3 +250,5 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 .look-b .panel, .look-b .card, .look-b .book, .look-b .contact-card, .look-b .skill-col, .look-b .post-card, .look-b .works-fold, .look-b .skill-row {
   background: color-mix(in srgb, var(--tone) 3.6%, var(--surface));
 }
+/* 한 일 갈래 단추: 홈 직함 상자와 같은 크기 (글자 .95rem, 높이 41.3px) */
+.works-chip { padding: 6.35px 15px; font-size: .95rem; line-height: 1.75; }
