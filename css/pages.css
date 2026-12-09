@@ -160,3 +160,14 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 @media (max-width: 600px) {
   .look-b .timeline.panel::before { left: 15px; top: 18px; bottom: 18px; }
 }
+
+/* ===== 메뉴 페이지 박스: 위아래 10px, 좌우 15px ===== */
+.look-b .page-title, .look-b .card-inner, .look-b .pager-link,
+.look-b .book-inner, .look-b .contact-inner, .look-b .post-inner, .look-b .post-empty,
+.look-b .skill-row, .look-b .skill, .look-b .skill-col, .look-b .skill-col .skill { padding: 10px 15px; }
+.look-b .timeline.panel { padding: 10px 15px 0; }
+.look-b .timeline.panel::before { left: 165px; }
+.look-b .card-image { margin: -10px -15px 10px; }
+@media (max-width: 600px) {
+  .look-b .timeline.panel::before { left: 20px; }
+}
