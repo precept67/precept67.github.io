@@ -478,7 +478,7 @@ function logoSrc(x) {
   const hit = LOGO_SITES.find(([re]) => re.test(x.title));
   let host = hit ? hit[1] : "";
   if (!host && /^https?:\/\//.test(x.link || "")) { try { host = new URL(x.link).hostname; } catch (e) {} }
-  if (/^(https:|img\/)/.test(host)) return host;
+  if (/^https:/.test(host) || host.startsWith(LOGO_DIR)) return host; // 내 로고 그림(img/logos, 잠긴 홈피에선 ../img/logos)
   return host ? "https://www.google.com/s2/favicons?domain=" + host + "&sz=128" : "";
 }
 function programLogo(x) {

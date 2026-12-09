@@ -41,6 +41,6 @@
   </main>
   <script src="js/config.js?v=80"></script>
   <script src="js/sample.js?v=79"></script>
-  <script src="js/app.js?v=90"></script>
+  <script src="js/app.js?v=91"></script>
 </body>
 </html>
