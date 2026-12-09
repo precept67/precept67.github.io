@@ -439,6 +439,7 @@ const LOGO_SITES = [
   [/visual\s*studio\s*code|vs\s*code/i, LOGO_DIR + "vscode.png"],
   [/visual\s*studio|비주얼\s*스튜디오|윈도우즈?\s*개발/i, "https://upload.wikimedia.org/wikipedia/commons/5/59/Visual_Studio_Icon_2019.svg"],
   [/android\s*studio|안드로이드/i, LOGO_DIR + "android-studio.png"],
+  [/파이썬|python/i, "python.org"],
   [/마진\s*노트|marginnote/i, LOGO_DIR + "marginnote.png"],
   [/마인드\s*노드|mindnode/i, LOGO_DIR + "mindnode.png"],
   [/pdf\s*expert/i, LOGO_DIR + "pdfexpert.png"],
