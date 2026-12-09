@@ -222,3 +222,6 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 .works-fold-covers img { width: 30px; height: 40px; object-fit: contain; background: #fff; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
 .works-fold .timeline.panel { margin: 0 12px 12px; box-shadow: none; }
 .look-b .works-parts .works-part-head { font-size: 1.5rem; padding-top: 24px; border-top: 2px solid var(--tone); color: var(--ink, inherit); }
+/* 한 일 갈래 안: 카드 · 상자 사이를 모두 카드 간격(8px)과 같게 */
+.works-part .works-folds { gap: 8px; margin: 0; }
+.works-part .works-folds + .card-grid, .works-part .card-grid + .works-folds { margin-top: 8px; }
