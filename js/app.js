@@ -150,7 +150,7 @@ async function loadTab(key) {
     const get = name => { const i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); };
     return {
       kind: key === "intro" ? (INTRO_KINDS[get("구분")] || "") : key,
-      title: get("제목"), period: get("기간"), body: get("내용"), level: get("수준"), link: get("링크"), image: get("이미지"), group: get("분류")
+      title: get("제목"), period: get("기간"), body: get("내용"), level: get("수준"), link: get("링크"), image: get("이미지"), group: get("분류"), about: get("소개")
     };
   }).filter(x => x.kind && (x.title || x.body));
 }
@@ -319,8 +319,11 @@ function timeline(items) {
       a.href = link; a.target = "_blank"; a.rel = "noopener";
       h.append(a);
     } else h.textContent = x.title;
-    box.append(h);
-    if (x.body) box.append(paragraphs(x.body, "tl-text"));
+    const main = el("div", "tl-main");
+    main.append(h);
+    if (x.body) main.append(paragraphs(x.body, "tl-text"));
+    box.append(main);
+    if (x.about) box.append(el("p", "tl-about", x.about));
     li.append(box);
     ol.append(li);
   }

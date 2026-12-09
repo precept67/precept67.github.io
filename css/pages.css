@@ -182,3 +182,10 @@ body[data-page="contact"]    { --tone: #b06c9f; }
 /* 세로선이 원(폭 11px + 테두리 2px×2 = 15px) 한가운데를 지나도록: 원 중심 = 원 left + 7.5px, 선 중심 = 선 left + 0.5px */
 .look-b .timeline.panel::before { left: 22px; }
 @media (min-width: 601px) { .look-b .timeline.panel::before { left: 185px; } }
+
+/* ===== 연표 소개(시트 '소개' 칸): 오른쪽 여백에 두 줄, 직분과 같은 글씨 크기 ===== */
+.tl-about { margin: 6px 0 0; color: var(--muted); white-space: pre-line; line-height: 1.6; }
+@media (min-width: 601px) {
+  .tl-body:has(.tl-about) { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .tl-body:has(.tl-about) .tl-about { margin-top: 4px; }
+}
