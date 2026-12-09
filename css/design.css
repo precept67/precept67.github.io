@@ -53,3 +53,8 @@
 .design-b .menu-card:nth-child(8n+6) { background: #ebf3fb; } /* 연하늘 */
 .design-b .menu-card:nth-child(8n+7) { background: #f0eefb; } /* 연보라 */
 .design-b .menu-card:nth-child(8n+8) { background: #f8eef6; } /* 연자주 */
+
+/* 좌우명 따옴표 위아래 간격 50% 줄임 (여는 따옴표 29→15px, 닫는 따옴표 위 12→6px · 아래 28→14px) */
+.design-b .motto { padding-top: 0; padding-bottom: 1px; }
+.design-b .motto::before { height: 14px; margin-bottom: 14px; }
+.design-b .motto::after { margin-top: 6px; }
