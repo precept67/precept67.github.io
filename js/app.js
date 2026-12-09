@@ -522,11 +522,21 @@ function worksPage(works, lecs) {
   for (const x of works) part((x.group || "").trim() || "그 밖에").cards.push(x);
   const names = [...parts.keys()];
   const find = re => names.find(n => re.test(n));
+  // 강의 묶음 가운데 OWN에 맞는 것(지금은 Jubilean 성경연구)은 따로 한 갈래가 되어 '만든 것' 바로 다음에 펼쳐서 보여 줌
+  const OWN = /^Jubilean/i;
+  const own = new Map();
   for (const x of lecs) {
-    const target = (/신우회/.test(x.group || "") && find(/설교/)) || find(/강의/) || "성경 강의와 세미나";
+    const g = (x.group || "").trim();
+    if (OWN.test(g)) { if (!own.has(g)) own.set(g, { cards: [], lecs: [], open: true }); own.get(g).lecs.push(x); continue; }
+    const target = (/신우회/.test(g) && find(/설교/)) || find(/강의/) || "성경 강의와 세미나";
     part(target).lecs.push(x);
   }
-  const ids = { "만든 것": "made", "설교와 집회": "preach", "성경 강의와 세미나": "teach" };
+  if (own.size) {
+    const all = [...parts], at = all.findIndex(([n]) => n === "만든 것") + 1;
+    all.splice(at, 0, ...own);
+    parts.clear(); for (const [k, v] of all) parts.set(k, v);
+  }
+  const ids = { "만든 것": "made", "Jubilean 성경연구": "jubilean", "설교와 집회": "preach", "성경 강의와 세미나": "teach" };
   const wrap = el("div", "works-parts");
   const nav = el("nav", "works-chips reveal");
   nav.setAttribute("aria-label", "한 일 갈래");
@@ -543,6 +553,7 @@ function worksPage(works, lecs) {
     const h = el("h2", "works-part-head reveal");
     h.append(el("span", "", name), el("span", "skill-group-count", n + "개"));
     sec.append(h);
+    if (p.open) { const box = el("div", "lecture-groups"); box.append(timeline(p.lecs)); sec.append(box); wrap.append(sec); continue; }
     const teach = /강의/.test(name);
     if (teach && p.lecs.length) sec.append(folded(p.lecs));
     if (p.cards.length) sec.append(cards(p.cards, 2));
