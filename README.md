@@ -76,3 +76,11 @@
 - 필요한 값 4개(`LOCK_DIR`·`LOCK_PASSWORD`·`SHEET_URL`·`SHEET_KEY`)는 깃허브 비밀 보관함(Settings → Secrets → Actions)과 `.lock/`(dir·password·sheet-url·sheet-key)에 함께 있습니다. 내 컴퓨터에서도 `node tools/lock.mjs`로 똑같이 잠글 수 있습니다.
 - 비밀번호나 비밀 주소를 바꾸려면 두 곳을 모두 고치고 다시 잠급니다. 예전 폴더는 지웁니다.
 - `.lock` 폴더는 깃허브에 올라가지 않습니다.
+
+## 홈피 관리 화면
+
+- 주소: https://script.google.com/macros/s/AKfycbx_Z_R159IhP3wCvwYseyuL-8UkDG1dJ02P3Z9vqQW524EKAUbwV9JHgME_rTrgE2UL8w/exec (내 구글 계정으로만 열림)
+- '홈피 데이터' 시트에 붙은 앱스 스크립트 '홈피 관리'(시트 메뉴 확장 프로그램 → Apps Script). 이 시트 한 개만 읽고 씀. 코드 사본은 `tools/admin/`.
+- 메뉴별로 항목을 고치고, 순서를 바꾸고, 추가·삭제한 뒤 '시트에 저장'. 그사이 시트를 직접 고쳤으면 덮어쓰지 않고 새로 불러오라고 알림.
+- '홈피에 반영': 스크립트 속성 `GITHUB_TOKEN`이 있으면 깃허브 자동 작업을 바로 돌리고, 없으면 깃허브 Actions 화면을 엶. 그냥 두어도 1시간 안에 반영됨.
+- 코드를 고치면: 배포 → 배포 관리 → 연필 → 버전 '새 버전' → 배포 (주소는 그대로).
