@@ -199,7 +199,8 @@ $("pub").onclick = () => {
   status("홈피에 반영하는 중…");
   google.script.run.withSuccessHandler(res => {
     if (res.ok) status("반영을 시작했습니다. 1~2분 뒤 홈피에 보입니다", "var(--ok)");
-    else { status("자동 반영 열쇠가 없어 깃허브 화면을 엽니다. 'Run workflow'를 누르세요", "var(--warn)"); window.open(res.link, "_blank"); }
+    else if (res.code) status("깃허브가 반영 요청을 거절했습니다 (코드 " + res.code + "). 열쇠 권한을 확인해 주세요", "var(--bad)");
+    else { status("자동 반영 열쇠(GITHUB_TOKEN)가 없어 깃허브 화면을 엽니다. 'Run workflow'를 누르세요", "var(--warn)"); window.open(res.link, "_blank"); }
   }).withFailureHandler(e => status(e.message, "var(--bad)")).publish();
 };
 window.addEventListener("beforeunload", e => { if (anyDirty()) { e.preventDefault(); e.returnValue = ""; } });
