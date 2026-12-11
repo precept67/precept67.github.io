@@ -74,7 +74,9 @@
 - **자동 반영:** 깃허브 자동 작업(`.github/workflows/lock.yml`, '홈피 자동 반영')이 1시간마다(매시 7분) 시트를 읽어 잠그고, 바뀐 게 있을 때만 올립니다. 바로 반영하려면 깃허브 Actions 탭에서 'Run workflow'를 누릅니다.
 - 시트는 '웹에 게시'를 꺼 두고, 앱스 스크립트 '홈피 시트 연결'(웹 앱, 시트 보기 권한만)이 비밀 열쇠를 아는 곳에만 내용을 내줍니다. 코드 사본은 `tools/sheet-link.gs`.
 - 필요한 값 4개(`LOCK_DIR`·`LOCK_PASSWORD`·`SHEET_URL`·`SHEET_KEY`)는 깃허브 비밀 보관함(Settings → Secrets → Actions)과 `.lock/`(dir·password·sheet-url·sheet-key)에 함께 있습니다. 내 컴퓨터에서도 `node tools/lock.mjs`로 똑같이 잠글 수 있습니다.
-- 비밀번호나 비밀 주소를 바꾸려면 두 곳을 모두 고치고 다시 잠급니다. 예전 폴더는 지웁니다.
+- 지금 주소: https://precept67.github.io/home/
+- 비밀번호 바꾸기: 터미널에서 `tools/set-password.sh` 를 실행하고 새 비밀번호를 두 번 넣습니다 (.lock/password 와 깃허브 비밀값 LOCK_PASSWORD 를 함께 바꾸고 다시 잠가 올림).
+- 비밀 주소를 바꾸려면 `.lock/dir` 와 깃허브 비밀값 LOCK_DIR 를 함께 고치고, 폴더 이름을 바꾼 뒤 다시 잠급니다.
 - `.lock` 폴더는 깃허브에 올라가지 않습니다.
 
 ## 홈피 관리 화면
