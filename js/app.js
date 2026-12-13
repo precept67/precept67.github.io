@@ -784,7 +784,7 @@ function startNameAnim() {
 }
 
 /* ---------- 복음 제시 첫 화면 (희년법적 복음) ----------
-   잠긴 홈피의 홈에 처음 들어올 때(브라우저 창마다 한 번) 장면이 차례로 바뀐 뒤 사라지고 홈이 드러남.
+   잠긴 홈피의 홈에 처음 들어와 비밀번호로 연 뒤(브라우저 창마다 한 번) 장면이 차례로 바뀐 뒤 사라지고 홈이 드러남.
    글은 여기 GOSPEL 목록만 고치면 됨. 구절은 개역한글 */
 const GOSPEL = [
   { title: "기업이란?", define: "하나님으로부터 물려받은<br>재산이나 직업", kinds: ["관계 기업", "생명 기업", "토지 기업"] },
@@ -818,7 +818,7 @@ function gospelIntro() {
     timers.forEach(clearTimeout);
     box.classList.add("done");
     document.removeEventListener("keydown", onKey);
-    setTimeout(() => { box.remove(); const input = document.querySelector(".gate-input"); if (input) input.focus(); }, 1300);
+    setTimeout(() => box.remove(), 1300);
   };
   const onKey = e => { if (e.key === "Escape") finish(); };
   box.querySelector(".gospel-skip").addEventListener("click", finish);
@@ -873,8 +873,8 @@ async function unlock() {
 }
 
 async function render() {
-  gospelIntro();
   if (LOCK) await unlock();
+  gospelIntro(); // 비밀번호로 연 뒤에 보임
   buildChrome();
   buildHero();
   startNameAnim();
