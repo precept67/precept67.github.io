@@ -30,4 +30,6 @@ body:not(.opened) main > :not(.gate), body:not(.opened) .site-header, body:not(.
 .gospel-dots i.on { opacity: .9; }
 .gospel-skip { position: absolute; top: 1.2rem; right: 1.2rem; background: none; border: 1px solid rgba(243, 239, 232, .35); color: #d9d3c9; font: inherit; font-size: .85rem; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; }
 .gospel-skip:hover, .gospel-skip:focus-visible { border-color: #cfae74; color: #fff; }
+.gospel-music { position: absolute; top: 1.2rem; left: 1.2rem; background: none; border: 1px solid rgba(243, 239, 232, .35); color: #d9d3c9; font: inherit; font-size: .85rem; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; }
+.gospel-music:hover, .gospel-music:focus-visible, .gospel-music[aria-pressed="true"] { border-color: #cfae74; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .gospel, .gospel-scene { transition: none; } }
