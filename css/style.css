@@ -487,8 +487,8 @@ button, input, select, textarea { font-family: inherit; }
 
 /* ===== 휴대폰: 글씨 간격 좁게 (자간 살짝 좁히고, 양쪽 맞춤 때문에 벌어지던 낱말 사이를 없애고, 줄 간격도 조금 줄임) ===== */
 @media (max-width: 600px) {
-  body { letter-spacing: -0.02em; line-height: 1.6; }
-  .intro-text, .intro-text p, body .design-b .intro-text p { text-align: left; text-justify: auto; line-height: 1.6; }
-  .motto-verse p { line-height: 1.65; }
+  body { letter-spacing: -0.02em; line-height: 1.5; }
+  .intro-text, .intro-text p, body .design-b .intro-text p { text-align: left; text-justify: auto; line-height: 1.5; }
+  .motto-verse p { line-height: 1.5; }
   .tl-about { line-height: 1.5; }
 }
