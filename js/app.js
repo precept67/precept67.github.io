@@ -796,42 +796,12 @@ const GOSPEL = [
   { title: "영접이란?", define: "예수 그리스도를<br>기업의 회복자로 모셔 들이는 것", kinds: ["관계 기업의 중보자", "생명 기업의 구세주", "토지 기업의 주"], verse: "볼지어다 내가 문 밖에 서서 두드리노니<br>누구든지 내 음성을 듣고 문을 열면<br>내가 그에게로 들어가 그와 더불어 먹고<br>그는 나와 더불어 먹으리라", ref: "요한계시록 3:20" },
 ];
 const GOSPEL_STEP = 4500; // 장면 하나가 보이는 시간(밀리초)
-
-/* 복음 화면 배경 음악: 파일 없이 브라우저에서 잔잔한 화음을 만듦 (G–Em–C–D, 장면마다 화음 하나) */
-let GOSPEL_AC = null;
-function gospelAudio() {
-  if (!GOSPEL_AC) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) GOSPEL_AC = new AC(); }
-  if (GOSPEL_AC && GOSPEL_AC.state !== "running") GOSPEL_AC.resume().catch(() => {});
-  return GOSPEL_AC;
-}
-function gospelMusic(ac) {
-  const VOL = 0.08, CH = [[43, 55, 59, 62], [40, 55, 59, 64], [36, 55, 60, 64], [38, 54, 57, 62]];
-  const master = ac.createGain(); master.gain.value = 0;
-  const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1600;
-  const echo = ac.createDelay(); echo.delayTime.value = 0.34;
-  const fb = ac.createGain(); fb.gain.value = 0.35; const wet = ac.createGain(); wet.gain.value = 0.5;
-  master.connect(lp); lp.connect(ac.destination); lp.connect(echo); echo.connect(fb); fb.connect(echo); echo.connect(wet); wet.connect(ac.destination);
-  const tone = (m, t, v) => {
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = "sine"; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 1.6); g.gain.exponentialRampToValueAtTime(0.0005, t + 6);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + 6.1);
-  };
-  let next = ac.currentTime + 0.1, i = 0, timer = null, on = false;
-  const tick = () => { while (next < ac.currentTime + 1.5) { CH[i++ % 4].forEach((m, k) => tone(m, next, k ? 0.05 : 0.07)); next += GOSPEL_STEP / 1000; } };
-  const fade = (to, sec) => { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(to, t + sec); };
-  return {
-    get on() { return on; },
-    start() { if (on) return; on = true; next = Math.max(next, ac.currentTime + 0.1); tick(); timer = setInterval(tick, 300); fade(VOL, 3); },
-    stop(sec = 1.2) { if (!on) return; on = false; fade(0, sec); setTimeout(() => { if (!on) clearInterval(timer); }, sec * 1000 + 50); },
-  };
-}
 function gospelIntro() {
   if (!LOCK || page !== "home" || sessionStorage.getItem("gospelSeen")) return;
   sessionStorage.setItem("gospelSeen", "1");
   const box = el("section", "gospel");
   box.setAttribute("aria-label", "희년법적 복음");
-  box.innerHTML = `<button class="gospel-music" type="button" aria-pressed="false">♪ 음악 켜기</button><button class="gospel-skip" type="button">건너뛰기</button>` +
+  box.innerHTML = `<button class="gospel-skip" type="button">건너뛰기</button>` +
     GOSPEL.map(g => `<div class="gospel-scene">
       <h2 class="gospel-title">${g.title}</h2><div class="gospel-line"></div>
       ${g.define ? `<p class="gospel-define">${g.define}</p>` : ""}
@@ -844,17 +814,7 @@ function gospelIntro() {
   const scenes = [...box.querySelectorAll(".gospel-scene")], dots = [...box.querySelectorAll(".gospel-dots i")];
   const timers = [];
   const show = i => { scenes.forEach((s, k) => s.classList.toggle("on", k === i)); dots.forEach((d, k) => d.classList.toggle("on", k === i)); };
-  const ac = gospelAudio(), music = ac && gospelMusic(ac), mbtn = box.querySelector(".gospel-music");
-  const markMusic = () => { mbtn.textContent = music.on ? "♪ 음악 끄기" : "♪ 음악 켜기"; mbtn.setAttribute("aria-pressed", music.on); };
-  if (!music) mbtn.remove();
-  else {
-    mbtn.addEventListener("click", () => { if (music.on) music.stop(); else { gospelAudio(); music.start(); } markMusic(); });
-    // 비밀번호를 넣고 들어오면 바로 흐름. 브라우저가 소리를 막으면 '음악 켜기' 단추로 켬
-    const tryStart = () => { if (ac.state === "running" && !music.on) { music.start(); markMusic(); } };
-    tryStart(); ac.addEventListener("statechange", tryStart, { once: true });
-  }
   const finish = () => {
-    if (music) music.stop(1.3);
     timers.forEach(clearTimeout);
     box.classList.add("done");
     document.removeEventListener("keydown", onKey);
@@ -898,7 +858,6 @@ async function unlock() {
   input.focus();
   await new Promise(done => form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (LOCK && page === "home" && !sessionStorage.getItem("gospelSeen")) gospelAudio(); // 누르는 순간에 소리 허락
     err.textContent = ""; btn.disabled = true; btn.textContent = "여는 중…";
     try {
       const raw = await keyFrom(input.value);
