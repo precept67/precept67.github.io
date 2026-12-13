@@ -265,3 +265,8 @@ body[data-page="hobbies"] .card-inner { display: grid; grid-template-columns: mi
 body[data-page="hobbies"] .card-inner > * { grid-column: 1 / -1; }
 body[data-page="hobbies"] .card-inner > .card-title { grid-column: 1; grid-row: 1; }
 body[data-page="hobbies"] .card-inner > .card-meta { grid-column: 2; grid-row: 1; margin: 0; white-space: nowrap; text-align: right; }
+
+/* ===== 이전·다음 단추: 바탕·테두리 없이 투명, 글 길이만큼만 ===== */
+.pager { display: flex; justify-content: space-between; align-items: center; }
+.pager-link, .look-b .pager-link { flex: 0 0 auto; width: auto; background: transparent; border: 0; box-shadow: none; border-radius: 999px; }
+.pager-link:hover, .look-b .pager-link:hover { background: transparent; box-shadow: none; color: var(--tone, var(--accent)); }
