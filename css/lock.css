@@ -11,3 +11,23 @@ body:not(.opened) main > :not(.gate), body:not(.opened) .site-header, body:not(.
 .gate-btn:disabled { opacity: .6; cursor: default; }
 .gate-err { min-height: 1.4em; margin: 10px 0 0; color: #c0392b; font-size: .88rem; }
 .front-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+
+/* 복음 제시 첫 화면 (희년법적 복음) — 홈에 처음 들어올 때 한 번, 장면이 차례로 바뀐 뒤 사라짐 */
+.gospel { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #18202c; color: #f3efe8; transition: opacity 1.2s ease, visibility 1.2s; }
+.gospel.done { opacity: 0; visibility: hidden; }
+.gospel-scene { position: absolute; max-width: 34rem; padding: 0 1.6rem; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity 1s ease, transform 1s ease; }
+.gospel-scene.on { opacity: 1; transform: none; }
+.gospel-title { margin: 0 0 1.1rem; font-size: clamp(1.05rem, 3.6vw, 1.35rem); font-weight: 600; color: #cfae74; line-height: 1.5; word-break: keep-all; }
+.gospel-line { width: 2.4rem; height: 1px; background: #cfae74; margin: 0 auto 1.3rem; opacity: .6; }
+.gospel-define { margin: 0; font-size: clamp(1.3rem, 4.6vw, 1.8rem); line-height: 1.6; font-weight: 500; word-break: keep-all; }
+.gospel-kinds { margin: 1.4rem 0 0; display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+.gospel-kinds span { font-size: .85rem; color: #e9e4db; border: 1px solid rgba(207, 174, 116, .5); border-radius: 999px; padding: .35rem .8rem; }
+.gospel-verse { margin: 0; font-size: clamp(1rem, 3.4vw, 1.3rem); line-height: 1.85; color: #e9e4db; word-break: keep-all; }
+.gospel-verse.small { margin-top: 1.4rem; font-size: clamp(.92rem, 3vw, 1.1rem); }
+.gospel-ref { margin: 1rem 0 0; font-size: .85rem; color: #a9a296; }
+.gospel-dots { position: absolute; bottom: 2.4rem; left: 0; right: 0; display: flex; justify-content: center; gap: .5rem; }
+.gospel-dots i { width: 6px; height: 6px; border-radius: 50%; background: #f3efe8; opacity: .25; transition: opacity .4s; }
+.gospel-dots i.on { opacity: .9; }
+.gospel-skip { position: absolute; top: 1.2rem; right: 1.2rem; background: none; border: 1px solid rgba(243, 239, 232, .35); color: #d9d3c9; font: inherit; font-size: .85rem; padding: .5rem 1rem; border-radius: 999px; cursor: pointer; }
+.gospel-skip:hover, .gospel-skip:focus-visible { border-color: #cfae74; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .gospel, .gospel-scene { transition: none; } }

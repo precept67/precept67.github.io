@@ -55,7 +55,7 @@ for (const f of ["index", "experience", "works", "books", "skills", "hobbies", "
        .replace(/\s*<script src="\.\.\/js\/(config|sample)\.js[^"]*"><\/script>/g, "")
        .replace(/(\s*)<script src="\.\.\/js\/app\.js/, `$1<script src="data.js?v=${ver}"></script>$1<script src="../js/app.js`)
        .replace(/<\/title>/, '</title>\n  <meta name="robots" content="noindex, nofollow">')
-       .replace(/(<link rel="stylesheet" href="\.\.\/css\/style\.css[^>]*>)/, '$1\n  <link rel="stylesheet" href="../css/lock.css?v=1">')
+       .replace(/(<link rel="stylesheet" href="\.\.\/css\/style\.css[^>]*>)/, '$1\n  <link rel="stylesheet" href="../css/lock.css?v=2">')
        .replace(/\s*<link rel="preconnect" href="https:\/\/docs\.google\.com">/, "");
   writeFileSync(`${dir}/${f}.html`, h);
 }

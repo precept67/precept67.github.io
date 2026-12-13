@@ -783,6 +783,50 @@ function startNameAnim() {
   setTimeout(go, 800);
 }
 
+/* ---------- 복음 제시 첫 화면 (희년법적 복음) ----------
+   잠긴 홈피의 홈에 처음 들어올 때(브라우저 창마다 한 번) 장면이 차례로 바뀐 뒤 사라지고 홈이 드러남.
+   글은 여기 GOSPEL 목록만 고치면 됨. 구절은 개역한글 */
+const GOSPEL = [
+  { title: "기업이란?", define: "하나님으로부터 물려받은<br>재산이나 직업", kinds: ["관계 기업", "생명 기업", "토지 기업"] },
+  { title: "기업의 주인은 하나님이십니다", verse: "태초에 하나님이<br>천지를 창조하시니라", ref: "창세기 1:1" },
+  { title: "우리는 기업을 상실한 상태에 있습니다", verse: "모든 사람이 죄를 범하였으매<br>하나님의 영광에 이르지 못하더니", ref: "로마서 3:23" },
+  { title: "하나님의 계획은 우리가<br>기업을 회복하는 것입니다", verse: "내가 진실로 진실로 너희에게 이르노니<br>내 말을 듣고 또 나 보내신 이를 믿는 자는<br>영생을 얻었고 심판에 이르지 아니하나니<br>사망에서 생명으로 옮겼느니라", ref: "요한복음 5:24" },
+  { title: "하나님은 기업의 회복자를 보내셨습니다", verse: "그리스도께서 한 번 죄를 위하여 죽으사<br>의인으로서 불의한 자를 대신하셨으니<br>이는 우리를 하나님 앞으로<br>인도하려 하심이라", ref: "베드로전서 3:18" },
+  { title: "기업의 회복자를 영접해야 합니다", verse: "영접하는 자 곧 그 이름을 믿는 자들에게는<br>하나님의 자녀가 되는 권세를 주셨으니", ref: "요한복음 1:12" },
+  { title: "영접이란?", define: "예수 그리스도를<br>기업의 회복자로 모셔 들이는 것", kinds: ["관계 기업의 중보자", "생명 기업의 구세주", "토지 기업의 주"], verse: "볼지어다 내가 문 밖에 서서 두드리노니<br>누구든지 내 음성을 듣고 문을 열면<br>내가 그에게로 들어가 그와 더불어 먹고<br>그는 나와 더불어 먹으리라", ref: "요한계시록 3:20" },
+];
+const GOSPEL_STEP = 4500; // 장면 하나가 보이는 시간(밀리초)
+function gospelIntro() {
+  if (!LOCK || page !== "home" || sessionStorage.getItem("gospelSeen")) return;
+  sessionStorage.setItem("gospelSeen", "1");
+  const box = el("section", "gospel");
+  box.setAttribute("aria-label", "희년법적 복음");
+  box.innerHTML = `<button class="gospel-skip" type="button">건너뛰기</button>` +
+    GOSPEL.map(g => `<div class="gospel-scene">
+      <h2 class="gospel-title">${g.title}</h2><div class="gospel-line"></div>
+      ${g.define ? `<p class="gospel-define">${g.define}</p>` : ""}
+      ${g.kinds ? `<p class="gospel-kinds">${g.kinds.map(k => `<span>${k}</span>`).join("")}</p>` : ""}
+      ${g.verse ? `<p class="gospel-verse${g.define ? " small" : ""}">${g.verse}</p>` : ""}
+      ${g.ref ? `<p class="gospel-ref">${g.ref}</p>` : ""}
+    </div>`).join("") +
+    `<div class="gospel-dots">${GOSPEL.map(() => "<i></i>").join("")}</div>`;
+  document.body.append(box);
+  const scenes = [...box.querySelectorAll(".gospel-scene")], dots = [...box.querySelectorAll(".gospel-dots i")];
+  const timers = [];
+  const show = i => { scenes.forEach((s, k) => s.classList.toggle("on", k === i)); dots.forEach((d, k) => d.classList.toggle("on", k === i)); };
+  const finish = () => {
+    timers.forEach(clearTimeout);
+    box.classList.add("done");
+    document.removeEventListener("keydown", onKey);
+    setTimeout(() => { box.remove(); const input = document.querySelector(".gate-input"); if (input) input.focus(); }, 1300);
+  };
+  const onKey = e => { if (e.key === "Escape") finish(); };
+  box.querySelector(".gospel-skip").addEventListener("click", finish);
+  document.addEventListener("keydown", onKey);
+  scenes.forEach((_, i) => timers.push(setTimeout(() => show(i), 300 + i * GOSPEL_STEP)));
+  timers.push(setTimeout(finish, 300 + scenes.length * GOSPEL_STEP + 1500)); // 마지막 장면은 글이 많아 1.5초 더
+}
+
 /* ---------- 잠금 풀기 ----------
    비밀번호 → (PBKDF2) 열쇠 → (AES-GCM) 시트 내용. 맞으면 열쇠를 이 기기에 기억해 다음엔 묻지 않음 */
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -829,6 +873,7 @@ async function unlock() {
 }
 
 async function render() {
+  gospelIntro();
   if (LOCK) await unlock();
   buildChrome();
   buildHero();
