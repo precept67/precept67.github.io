@@ -7,7 +7,7 @@
   <meta name="description" content="김상현 개인 홈페이지 – 연락">
   <link rel="preconnect" href="https://docs.google.com">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="css/style.css?v=85">
+  <link rel="stylesheet" href="css/style.css?v=86">
   <link rel="stylesheet" href="css/pages.css?v=42">
   <script>document.documentElement.classList.add("js");</script>
 </head>
