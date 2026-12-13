@@ -187,8 +187,8 @@ a.post-inner:hover { color: var(--text); }
 /* 꼬리말 */
 .site-footer { position: relative; padding: 15px 0 48px; color: var(--muted); font-size: .9rem; line-height: 1; } /* 위 선과 글자 사이 15px */
 .site-footer .wrap { display: flex; justify-content: center; }
-.site-footer .copyright { margin: 0; text-align: center; line-height: 1.7; word-break: keep-all; }
-.site-footer .copyright span { font-size: .8rem; }
+.site-footer .copyright { margin: 0; text-align: center; line-height: 1.5; white-space: nowrap; letter-spacing: normal; }
+@media (max-width: 600px) { .site-footer .copyright { font-size: .78rem; } } /* 폰에서도 한 줄 */
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--accent); }
 
