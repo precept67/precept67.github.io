@@ -50,7 +50,8 @@ function buildChrome() {
   footer.className = "site-footer";
   footer.innerHTML = `
     <div class="wrap">
-      <span>© ${new Date().getFullYear()} 김상현</span>
+      <p class="copyright">Copyright © ${(y => y > 2026 ? "2026–" + y : "2026")(new Date().getFullYear())} 김상현 (Kim Sanghyun). All rights reserved.<br>
+      <span>이 홈피의 글과 사진은 저작권자의 허락 없이 옮겨 쓰거나 고쳐 쓸 수 없습니다.</span></p>
     </div>`;
   document.body.append(footer);
 
