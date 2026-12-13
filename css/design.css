@@ -64,3 +64,8 @@
 .design-b .motto { margin-top: 13px; }
 .design-b .motto::before { height: 11.2px; margin-bottom: 0; }
 .design-b .motto::after { margin-top: 12.4px; }
+
+/* 휴대폰: 소개 글 양쪽 맞춤을 풀어 글자 사이가 벌어지지 않게, 줄 간격 1.5 */
+@media (max-width: 600px) {
+  .design-b .intro-text p, .design-b .intro-text p:first-child { text-align: left; text-justify: auto; line-height: 1.5; }
+}
